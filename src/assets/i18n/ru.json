@@ -230,6 +230,13 @@
     "resources": "Ресурсы",
     "people": "Социальное"
   },
+  "appearance": {
+    "title": "Оформление",
+    "trigger_label": "Оформление: {preference}",
+    "system": "Как в системе",
+    "light": "Светлое",
+    "dark": "Тёмное"
+  },
   "navigation": {
     "title": "Навигация",
     "show_session_timer": "Показать оставшееся время сеанса",

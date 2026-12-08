@@ -100,7 +100,7 @@ const UsageFilters: React.FC<UsageFiltersProps> = ({
   const filtersContent = (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <div className="border border-border/50 rounded-xl space-y-4.5 p-[1rem]">
-        <h3 className="text-md font-medium text-blue-300/80 uppercase truncate">
+        <h3 className="text-md font-medium text-info uppercase truncate">
           {t("usage.filters.scope_section")}
         </h3>
 
@@ -145,7 +145,7 @@ const UsageFilters: React.FC<UsageFiltersProps> = ({
       </div>
 
       <div className="border border-border/50 rounded-xl space-y-4 p-[1rem]">
-        <h3 className="text-md font-medium text-blue-300/80 uppercase truncate">
+        <h3 className="text-md font-medium text-info uppercase truncate">
           {t("usage.filters.filters_section")}
         </h3>
 
@@ -224,8 +224,8 @@ const UsageFilters: React.FC<UsageFiltersProps> = ({
         className={cn(
           "w-full flex items-center justify-between py-3 px-2 border-b border-border/50 text-[1.05rem]",
           isExpanded
-            ? "font-medium text-accent-amber underline underline-offset-4"
-            : "font-light"
+            ? "font-medium text-primary dark:text-accent-amber underline underline-offset-4"
+            : "font-normal"
         )}
       >
         <span>

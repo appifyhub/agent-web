@@ -45,15 +45,15 @@ const SponsorshipItem: React.FC<SponsorshipItemProps> = ({
     if (full_name || platform_handle) {
       if (!full_name && platform_handle) {
         if (platform === Platform.WHATSAPP) {
-          prefixIcon = <Phone className="h-5 w-5 text-accent-amber shrink-0" />;
+          prefixIcon = <Phone className="h-5 w-5 text-primary dark:text-accent-amber shrink-0" />;
           prefixChar = "+";
         } else if (platform === Platform.TELEGRAM) {
-          prefixIcon = <AtSign className="h-5 w-5 text-accent-amber shrink-0" />;
+          prefixIcon = <AtSign className="h-5 w-5 text-primary dark:text-accent-amber shrink-0" />;
         } else {
-          prefixIcon = <UserRound className="h-5 w-5 text-accent-amber translate-y-0.5 shrink-0" />;
+          prefixIcon = <UserRound className="h-5 w-5 text-primary dark:text-accent-amber translate-y-0.5 shrink-0" />;
         }
       } else if (full_name) {
-        prefixIcon = <UserRound className="h-5 w-5 text-accent-amber translate-y-0.5 shrink-0" />;
+        prefixIcon = <UserRound className="h-5 w-5 text-primary dark:text-accent-amber translate-y-0.5 shrink-0" />;
       }
 
       return (
@@ -69,7 +69,7 @@ const SponsorshipItem: React.FC<SponsorshipItemProps> = ({
 
     return (
       <div className="flex items-center space-x-3 truncate overflow-hidden whitespace-nowrap">
-        <VenetianMask className="h-5 w-5 text-accent-amber shrink-0" />
+        <VenetianMask className="h-5 w-5 text-primary dark:text-accent-amber shrink-0" />
         <span className="font-normal truncate overflow-hidden whitespace-nowrap">
           {t("sponsorship.incognito")}
         </span>
@@ -122,7 +122,7 @@ const SponsorshipItem: React.FC<SponsorshipItemProps> = ({
 
           {/* expanded details */}
           <div
-            className="grid w-full transition-[grid-template-rows,opacity] duration-300 ease-in-out"
+            className="record-details grid w-full transition-[grid-template-rows,opacity] duration-300 ease-in-out"
             style={{ gridTemplateRows: isExpanded ? "1fr" : "0fr" }}
           >
             <div
@@ -138,7 +138,7 @@ const SponsorshipItem: React.FC<SponsorshipItemProps> = ({
                 )}
               >
                 <div className="flex flex-col gap-y-2 gap-x-2 w-full md:grid md:grid-cols-2">
-                  <div className="bg-[oklch(0.22_0.02_292)] rounded-md space-y-1 p-[1rem]">
+                  <div className="bg-surface-detail rounded-md space-y-1 p-[1rem]">
                     <h4 className="text-sm font-medium text-muted-foreground uppercase truncate">
                       {t("sponsorship.details.identity_title")}
                     </h4>
@@ -169,14 +169,14 @@ const SponsorshipItem: React.FC<SponsorshipItemProps> = ({
                     </div>
                   </div>
 
-                  <div className="bg-[oklch(0.22_0.02_292)] rounded-md space-y-1 p-[1rem]">
+                  <div className="bg-surface-detail rounded-md space-y-1 p-[1rem]">
                     <h4 className="text-sm font-medium text-muted-foreground uppercase truncate">
                       {t("sponsorship.details.account_title")}
                     </h4>
                     <div className="flex flex-col space-y-1 text-sm">
                       <div className="flex justify-between gap-4">
                         <span className="text-muted-foreground min-w-0 truncate flex items-center gap-2">
-                          <Clock className="h-4 w-4 text-blue-200 shrink-0" />
+                          <Clock className="h-4 w-4 text-info-strong shrink-0" />
                           {t("sponsorship.details.waitlist")}
                         </span>
                         <span
@@ -191,11 +191,11 @@ const SponsorshipItem: React.FC<SponsorshipItemProps> = ({
                       <div
                         className={cn(
                           "flex justify-between gap-4",
-                          !sponsorship.is_on_waitlist && "line-through opacity-40",
+                          !sponsorship.is_on_waitlist && "line-through",
                         )}
                       >
                         <span className="text-muted-foreground min-w-0 truncate flex items-center gap-2">
-                          <Mail className="h-4 w-4 text-blue-200 shrink-0" />
+                          <Mail className="h-4 w-4 text-info-strong shrink-0" />
                           {t("sponsorship.details.invited")}
                         </span>
                         <span
@@ -209,7 +209,7 @@ const SponsorshipItem: React.FC<SponsorshipItemProps> = ({
                       </div>
                       <div className="flex justify-between gap-4">
                         <span className="text-muted-foreground min-w-0 truncate flex items-center gap-2">
-                          <ScrollText className="h-4 w-4 text-blue-200 shrink-0" />
+                          <ScrollText className="h-4 w-4 text-info-strong shrink-0" />
                           {t("sponsorship.details.policies")}
                         </span>
                         <span
@@ -229,7 +229,7 @@ const SponsorshipItem: React.FC<SponsorshipItemProps> = ({
                   <Button
                     variant="outline"
                     size="sm"
-                    className="w-full text-white bg-[oklch(0.3_0.08_290)]/80 border border-purple-400/20 cursor-pointer"
+                    className="guide-action w-full cursor-pointer bg-surface-action/80"
                     onClick={(e: React.MouseEvent) => {
                       e.stopPropagation();
                       onUnsponsor();

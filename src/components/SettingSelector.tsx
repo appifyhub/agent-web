@@ -74,7 +74,7 @@ const SettingSelector: React.FC<SettingSelectorProps> = ({
                 <Button
                   variant="utility"
                   size="icon"
-                  className="h-8 w-8 shrink-0 cursor-pointer rounded-full"
+                  className="h-8 w-8 shrink-0 cursor-pointer rounded-full not-dark:bg-card"
                   onClick={onUndo}
                   disabled={disabled || !selectValue}
                 >
@@ -101,7 +101,7 @@ const SettingSelector: React.FC<SettingSelectorProps> = ({
       <Select value={selectValue} disabled={disabled} onValueChange={onChange}>
         <SelectTrigger
           className={cn(
-            "h-12 w-full cursor-pointer overflow-hidden rounded-xl border-border bg-background/45 px-4 text-base shadow-none data-[size=default]:h-12",
+            "h-12 w-full cursor-pointer overflow-hidden rounded-xl px-4 text-base shadow-none data-[size=default]:h-12",
             triggerClassName,
           )}
         >

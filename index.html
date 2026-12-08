@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark" style="background-color: #0d0b10">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
@@ -17,10 +17,44 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png?v=20260829" />
   <link rel="manifest" href="/favicon/site.webmanifest?v=20260829" />
 
-  <meta name="theme-color" content="#0d0b10" />
+  <meta name="theme-color" content="#faf7f4" />
+  <style>
+    :root {
+      --appearance-light-canvas: #faf7f4;
+      --appearance-dark-canvas: #0d0b10;
+      --appearance-canvas: var(--appearance-light-canvas);
+      background-color: var(--appearance-canvas);
+      color-scheme: light;
+    }
+
+    :root.dark {
+      --appearance-canvas: var(--appearance-dark-canvas);
+      color-scheme: dark;
+    }
+  </style>
+  <script>
+    (() => {
+      const key = "agent-web.appearance";
+      let preference;
+      try {
+        preference = localStorage.getItem(key);
+        if (preference !== null && !["system", "light", "dark"].includes(preference)) {
+          localStorage.removeItem(key);
+        }
+      } catch {
+        // the device preference still works without browser storage
+      }
+
+      const dark = preference === "dark" ||
+        (preference !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.classList.add(dark ? "dark" : "light");
+      document.querySelector('meta[name="theme-color"]').content =
+        getComputedStyle(document.documentElement).getPropertyValue("--appearance-canvas").trim();
+    })();
+  </script>
 </head>
 
-<body style="background: #0d0b10">
+<body>
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

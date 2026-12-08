@@ -353,8 +353,8 @@ const SponsorshipsPage: React.FC = () => {
         <>
           {/* Sponsored user message */}
           <div className="flex flex-col items-center space-y-10 text-center mt-12">
-            <Link className="h-12 w-12 text-accent-amber" />
-            <p className="text-[1.05rem] font-light md:text-justify [hyphens:auto] opacity-80">
+            <Link className="h-12 w-12 text-primary dark:text-accent-amber" />
+            <p className="text-[1.05rem] font-normal md:text-justify [hyphens:auto] opacity-80">
               {t("sponsorship.unlink_message")}
             </p>
           </div>
@@ -385,8 +385,8 @@ const SponsorshipsPage: React.FC = () => {
         >
           {sponsorships.length === 0 ? (
             <div className="flex flex-col items-center space-y-10 text-center py-6">
-              <UsersRound className="h-12 w-12 text-accent-amber" />
-              <p className="text-foreground/80 font-light">
+              <UsersRound className="h-12 w-12 text-primary dark:text-accent-amber" />
+              <p className="text-foreground/80 font-normal">
                 {!hasApiKeysConfigured
                   ? t("sponsorship.configure_ai_access_first")
                   : t("sponsorship.no_sponsorships_found")}

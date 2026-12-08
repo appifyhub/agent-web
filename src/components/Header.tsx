@@ -13,6 +13,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { useLocation, useParams } from "react-router-dom";
+import AppearanceDropdown from "@/components/AppearanceDropdown";
 import ChatsCollapsible from "@/components/ChatsCollapsible";
 import CountdownTimer from "@/components/CountdownTimer";
 import LanguageDropdown from "@/components/LanguageDropdown";
@@ -92,10 +93,8 @@ interface NavigationPanelProps {
 
 interface SidebarBrandProps {
   appName: string;
-  selectedLanguage: Language;
-  showLanguageDropdown: boolean;
+  preferenceControls: React.ReactNode;
   onActionClicked: () => void;
-  onLanguageChange: (isoCode: string) => void;
 }
 
 interface BrandLogoButtonProps {
@@ -104,7 +103,7 @@ interface BrandLogoButtonProps {
 }
 
 const headerIconHighlightClassName =
-  "hover:shadow-[0_0_8px] hover:shadow-primary/20 focus-visible:shadow-[0_0_8px] focus-visible:shadow-primary/20";
+  "hover:shadow-[0_0_8px] hover:shadow-primary/20";
 
 const BrandLogoButton: React.FC<BrandLogoButtonProps> = ({
   onActionClicked,
@@ -128,10 +127,8 @@ const BrandLogoButton: React.FC<BrandLogoButtonProps> = ({
 
 const SidebarBrand: React.FC<SidebarBrandProps> = ({
   appName,
-  selectedLanguage,
-  showLanguageDropdown,
+  preferenceControls,
   onActionClicked,
-  onLanguageChange,
 }) => {
   const { isCompact, isMobile, openMobile, setOpenMobile, state } =
     useSidebar();
@@ -156,15 +153,10 @@ const SidebarBrand: React.FC<SidebarBrandProps> = ({
             {appName}
           </span>
         )}
-        {showBrandDetails && showLanguageDropdown && (
-          <LanguageDropdown
-            selectedLanguage={selectedLanguage}
-            onLangChange={onLanguageChange}
-          />
-        )}
+        {showBrandDetails && preferenceControls}
         {showCloseButton && (
           <SidebarTrigger
-            className="ml-auto"
+            className="ms-auto"
             label={t("navigation.toggle_sidebar")}
             panelSide={isMobile ? "right" : "left"}
           />
@@ -506,6 +498,15 @@ const Header: React.FC<HeaderProps> = ({
     }))
     .filter((section) => section.items.length > 0 || section.showChats);
   const hasNavigation = navigationSections.length > 0;
+  const preferenceControls = showLanguageDropdown && (
+    <div className="flex shrink-0 items-center gap-2">
+      <LanguageDropdown
+        selectedLanguage={selectedLanguage}
+        onLangChange={handleLangChange}
+      />
+      <AppearanceDropdown dir={selectedLanguage.isoCode === "ar" ? "rtl" : undefined} />
+    </div>
+  );
 
   return (
     <SidebarProvider
@@ -522,10 +523,8 @@ const Header: React.FC<HeaderProps> = ({
         >
           <SidebarBrand
             appName={appName}
-            selectedLanguage={selectedLanguage}
-            showLanguageDropdown={showLanguageDropdown}
+            preferenceControls={preferenceControls}
             onActionClicked={handleLogoClick}
-            onLanguageChange={handleLangChange}
           />
           <SidebarContent className="border-sidebar-border px-4 py-2 transition-[padding] duration-200 ease-linear sm:border-r group-data-[collapsible=icon]:px-0">
             <NavigationPanel
@@ -586,7 +585,7 @@ const Header: React.FC<HeaderProps> = ({
                 sectionLabel={currentSectionLabel}
               />
             )}
-            <div className="ml-auto flex shrink-0 items-center gap-2">
+            <div className="ms-auto flex shrink-0 items-center gap-2">
               {!isLocked && userSettings?.credit_balance !== undefined && (
                 <Button
                   variant="utility"
@@ -596,7 +595,7 @@ const Header: React.FC<HeaderProps> = ({
                   disabled={page === "usage"}
                   onClick={() => navigateToUserPage("usage")}
                 >
-                  <BadgeCent className="text-accent-amber" />
+                  <BadgeCent className="text-credit" />
                   {userSettings.credit_balance.toFixed(2)}
                 </Button>
               )}
@@ -611,12 +610,7 @@ const Header: React.FC<HeaderProps> = ({
                   <span className="sr-only">{t("help")}</span>
                 </Button>
               )}
-              {showLanguageDropdown && !hasNavigation && (
-                <LanguageDropdown
-                  selectedLanguage={selectedLanguage}
-                  onLangChange={handleLangChange}
-                />
-              )}
+              {!hasNavigation && preferenceControls}
               {hasSessionTimer && (
                 <CountdownTimer
                   expiryTimestamp={expiryTimestamp}

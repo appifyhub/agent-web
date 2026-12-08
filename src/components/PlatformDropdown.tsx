@@ -50,7 +50,7 @@ const PlatformDropdown: React.FC<PlatformDropdownProps> = ({
       >
         <Button
           variant="outline"
-          className="h-12 w-[4.5rem] shrink-0 justify-center rounded-xl border-border bg-background/45 px-3 shadow-none"
+          className="h-12 w-[4.5rem] shrink-0 justify-center rounded-xl border-border/80 px-3 shadow-none"
         >
           {selectedPlatformInfo && (
             <selectedPlatformInfo.icon className="h-4 w-4" />
@@ -68,14 +68,14 @@ const PlatformDropdown: React.FC<PlatformDropdownProps> = ({
             onClick={() => onPlatformChange?.(platformInfo.platform)}
             className={cn(
               "cursor-pointer py-3 px-4 text-foreground",
-              platformInfo.platform === selectedPlatform ? "bg-accent/70" : ""
+              platformInfo.platform === selectedPlatform ? "bg-accent/70 data-[disabled]:opacity-100" : ""
             )}
             disabled={platformInfo.platform === selectedPlatform}
           >
             <platformInfo.icon className="h-4 w-4 me-2" />
             <span className="font-medium">{Platform.getName(platformInfo.platform)}</span>
             {platformInfo.platform === selectedPlatform && (
-              <CheckIcon className="ml-auto h-4 w-4" />
+              <CheckIcon className="ms-auto h-4 w-4 text-primary" />
             )}
           </DropdownMenuItem>
         ))}

@@ -230,6 +230,13 @@
     "resources": "Ressourcen",
     "people": "Sozial"
   },
+  "appearance": {
+    "title": "Erscheinungsbild",
+    "trigger_label": "Erscheinungsbild: {preference}",
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel"
+  },
   "navigation": {
     "title": "Navigation",
     "show_session_timer": "Verbleibende Sitzungszeit anzeigen",

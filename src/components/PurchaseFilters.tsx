@@ -97,10 +97,10 @@ const PurchaseFilters: React.FC<PurchaseFiltersProps> = ({
         variant="ghost"
         onClick={() => setIsExpanded(!isExpanded)}
         className={cn(
-          "w-full flex items-center justify-between py-3 px-2 border-b border-border/20 text-[1.05rem]",
+          "w-full flex items-center justify-between py-3 px-2 border-b border-border/50 text-[1.05rem]",
           isExpanded
-            ? "font-medium text-accent-amber underline underline-offset-4"
-            : "font-light"
+            ? "font-medium text-primary dark:text-accent-amber underline underline-offset-4"
+            : "font-normal"
         )}
       >
         <span>

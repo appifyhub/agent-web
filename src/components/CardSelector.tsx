@@ -63,7 +63,7 @@ const CardSelector: React.FC<CardSelectorProps> = ({
                   "h-auto min-h-14 flex-1 justify-start gap-3 whitespace-normal bg-surface-subtle/88 px-4 py-3.5 text-start text-sm text-muted-foreground",
                   "rounded-none! hover:bg-secondary/80 hover:text-foreground",
                   "@min-[48rem]:justify-center @min-[48rem]:text-center",
-                  "data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary data-[state=on]:hover:text-primary-foreground",
+                  "focus-visible:inset-ring-2 focus-visible:inset-ring-ring focus-visible:ring-0 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary data-[state=on]:hover:text-primary-foreground data-[state=on]:focus-visible:inset-ring-primary-foreground",
                 )}
               >
                 {isSelected && showSelectedCheckmark ? (

@@ -38,7 +38,7 @@ const CopyValue: React.FC<CopyValueProps> = ({ value }) => {
     <Button
       type="button"
       variant="link"
-      className="h-auto max-w-full cursor-pointer select-all p-0 font-mono font-light text-blue-300/70 underline decoration-dotted decoration-2 decoration-blue-300/30 underline-offset-4 hover:text-blue-200"
+      className="h-auto max-w-full cursor-pointer select-all p-0 font-mono font-normal text-info underline decoration-dotted decoration-2 decoration-info/70 underline-offset-4 hover:text-info-strong"
       onClick={handleCopy}
       title={fullValue}
       aria-label={`${t("linked_profiles.copy_key")}: ${fullValue}`}

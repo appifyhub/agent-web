@@ -249,8 +249,8 @@ const IntelligenceSettingsPage: React.FC = () => {
         showNoAccessWarning ? (
           <WarningBanner
             message={t("intelligence_warnings.no_access_message")}
-            icon={<Lightbulb className="h-5 w-5 text-purple-300/70 shrink-0" />}
-            borderColor="border-purple-300/40"
+            icon={<Lightbulb className="h-5 w-5 text-info shrink-0" />}
+            borderColor="border-info/70"
             onDismiss={() => setIsWarningDismissed(true)}
             secondaryLabel={t("configure_ai_providers")}
             secondaryOnClick={() => navigateToAccess(user_id!, lang_iso_code!)}
@@ -310,8 +310,8 @@ const IntelligenceSettingsPage: React.FC = () => {
         </div>
       ) : !isLoadingState ? (
         <div className="flex flex-col items-center space-y-10 text-center mt-12">
-          <Sparkles className="h-12 w-12 text-accent-amber" />
-          <p className="text-foreground/80 font-light">
+          <Sparkles className="h-12 w-12 text-primary dark:text-accent-amber" />
+          <p className="text-foreground/80 font-normal">
             {t("intelligence_warnings.no_settings")}
           </p>
         </div>

@@ -61,7 +61,7 @@ const SettingActionBar: React.FC<SettingActionBarProps> = ({
         <Button
           variant="outline"
           className={cn(
-            "h-9 cursor-pointer rounded-full border-border/60 px-[0.85rem] text-sm text-foreground/80 hover:text-foreground hover:bg-surface-raised/60",
+            "h-9 cursor-pointer rounded-full px-[0.85rem] text-sm text-foreground/80 hover:text-foreground hover:bg-surface-raised/60",
             secondaryClassName,
           )}
           disabled={secondaryDisabled}

@@ -230,6 +230,13 @@
     "resources": "资源",
     "people": "社交"
   },
+  "appearance": {
+    "title": "外观",
+    "trigger_label": "外观：{preference}",
+    "system": "跟随系统",
+    "light": "浅色",
+    "dark": "深色"
+  },
   "navigation": {
     "title": "导航",
     "show_session_timer": "显示剩余会话时间",

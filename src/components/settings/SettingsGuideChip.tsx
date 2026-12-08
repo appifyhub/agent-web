@@ -18,7 +18,7 @@ const SettingsGuideChip: React.FC<SettingsGuideChipProps> = ({
   <Button
     variant="utility"
     size="sm"
-    className="h-8 shrink-0 rounded-full border-blue-300/25 bg-blue-300/10 px-3 text-xs text-blue-200 hover:border-blue-300/40 hover:bg-blue-300/15 hover:text-blue-100"
+    className="guide-action h-8 shrink-0 rounded-full px-3 text-xs dark:border-info/70 dark:bg-info/10 dark:text-info-strong dark:hover:border-info dark:hover:bg-info/15"
     onClick={onActionClicked}
   >
     <Icon className="!size-3" />

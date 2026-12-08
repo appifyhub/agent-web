@@ -48,7 +48,7 @@ const InlineSettingSelector: React.FC<InlineSettingSelectorProps> = ({
     <div className={cn("flex items-center justify-between gap-3", className)}>
       <Label
         className={cn(
-          "block text-[1.05rem] font-light shrink min-w-0 truncate mr-auto",
+          "block text-[1.05rem] font-normal shrink min-w-0 truncate mr-auto",
           disabled ? "text-muted-foreground/50" : "",
           labelClassName
         )}
@@ -58,7 +58,7 @@ const InlineSettingSelector: React.FC<InlineSettingSelectorProps> = ({
       <Select value={selectValue} disabled={disabled} onValueChange={onChange}>
         <SelectTrigger
           className={cn(
-            "py-2.5 px-4 w-auto min-w-[40%] max-w-[60%] text-sm rounded-xl cursor-pointer border-border bg-background/45 shadow-none",
+            "py-2.5 px-4 w-auto min-w-[40%] max-w-[60%] text-sm rounded-xl cursor-pointer shadow-none",
             disabled && "text-muted-foreground/80",
             triggerClassName
           )}

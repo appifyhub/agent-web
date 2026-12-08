@@ -230,6 +230,13 @@
     "resources": "الموارد",
     "people": "اجتماعي"
   },
+  "appearance": {
+    "title": "المظهر",
+    "trigger_label": "المظهر: {preference}",
+    "system": "اتباع النظام",
+    "light": "فاتح",
+    "dark": "داكن"
+  },
   "navigation": {
     "title": "التنقل",
     "show_session_timer": "عرض الوقت المتبقي للجلسة",

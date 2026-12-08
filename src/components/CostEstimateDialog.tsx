@@ -163,7 +163,7 @@ const CostEstimateContent: React.FC<{
           {title}
         </h4>
         {note && (
-          <p className="mt-1 text-xs leading-5 text-muted-foreground/70">
+          <p className="mt-1 text-xs leading-5 text-muted-foreground">
             {note}
           </p>
         )}
@@ -198,7 +198,7 @@ const CostEstimateContent: React.FC<{
         <p className="text-sm leading-6 text-muted-foreground">
           {t("cost_estimate.description", { toolName })}
         </p>
-        <p className="mt-1.5 text-xs leading-5 text-muted-foreground/60">
+        <p className="mt-1.5 text-xs leading-5 text-muted-foreground">
           {t("cost_estimate.disclaimer")}
         </p>
       </div>
@@ -266,10 +266,10 @@ const CostEstimateDialog: React.FC<CostEstimateDialogProps> = ({
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
           <DialogContent
-            className="max-h-[min(42rem,calc(100vh-3rem))] gap-0 overflow-y-auto rounded-3xl border-border bg-popover px-7 py-7 shadow-[0_28px_90px_oklch(0.03_0.01_292/0.55)] sm:max-w-[520px]"
+            className="max-h-[min(42rem,calc(100vh-3rem))] gap-0 overflow-y-auto rounded-3xl border-border bg-popover px-7 py-7 shadow-[0_28px_90px_var(--shadow-deep)] sm:max-w-[520px]"
             showCloseButton={false}
           >
-            <DialogClose className="absolute top-5 end-5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-border bg-surface-subtle/90 text-muted-foreground transition-colors hover:text-foreground">
+            <DialogClose className="absolute top-5 end-5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-input bg-surface-subtle/90 text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-hidden">
               <X className="h-4 w-4" />
               <span className="sr-only">{t("close")}</span>
             </DialogClose>

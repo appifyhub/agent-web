@@ -38,8 +38,8 @@ const PurchaseStats: React.FC<PurchaseStatsProps> = ({ stats, isLoading = false 
     }
 
     return (
-      <div className="border border-border/50 rounded-md p-[1rem] space-y-2 bg-[oklch(0.22_0.02_292)]">
-        <h4 className="text-sm font-medium text-blue-300/80 uppercase truncate">
+      <div className="border border-border/50 rounded-md p-[1rem] space-y-2 bg-surface-detail">
+        <h4 className="text-sm font-medium text-info uppercase truncate">
           {title}
         </h4>
         <div className="flex flex-col space-y-1 text-sm">
@@ -62,7 +62,7 @@ const PurchaseStats: React.FC<PurchaseStatsProps> = ({ stats, isLoading = false 
                     {displayName}
                   </span>
                   <span className="shrink-0 text-xs flex items-center gap-1">
-                    <span className="text-accent-amber">{formatCurrency(aggregateStats.total_net_cost_cents)}</span>
+                    <span className="text-primary dark:text-accent-amber">{formatCurrency(aggregateStats.total_net_cost_cents)}</span>
                     <span className="text-muted-foreground">({aggregateStats.record_count})</span>
                   </span>
                 </div>
@@ -74,27 +74,27 @@ const PurchaseStats: React.FC<PurchaseStatsProps> = ({ stats, isLoading = false 
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 not-dark:[--surface-detail:#f1f5fa]">
       <div className="grid grid-cols-2 gap-[0.5rem]">
-        <div className="bg-[oklch(0.22_0.02_292)] border border-border/80 rounded-lg px-[0.75rem] py-[0.75rem] flex flex-col items-center gap-[0.5rem]">
-          <BadgeCent strokeWidth={1.5} className="h-6 w-6 shrink-0 text-accent-amber" />
+        <div className="bg-surface-detail border border-border/80 rounded-lg px-[0.75rem] py-[0.75rem] flex flex-col items-center gap-[0.5rem]">
+          <BadgeCent strokeWidth={1.5} className="h-6 w-6 shrink-0 text-credit" />
           <div className="text-center min-w-0">
-            <p className="text-xs text-foreground/70 truncate">
+            <p className="text-xs text-muted-foreground truncate">
               {t("purchases.stats.total_paid")}
             </p>
-            <p className="text-lg font-medium text-accent-amber truncate">
+            <p className="text-lg font-medium text-credit not-dark:text-[1.1875rem] not-dark:font-bold truncate">
               {formatCurrency(stats.total_cost_cents)}
             </p>
           </div>
         </div>
 
-        <div className="bg-[oklch(0.22_0.02_292)] border border-border/80 rounded-lg px-[0.75rem] py-[0.75rem] flex flex-col items-center gap-[0.5rem]">
-          <ListOrdered strokeWidth={1.5} className="h-6 w-6 shrink-0 text-blue-300" />
+        <div className="bg-surface-detail border border-border/80 rounded-lg px-[0.75rem] py-[0.75rem] flex flex-col items-center gap-[0.5rem]">
+          <ListOrdered strokeWidth={1.5} className="h-6 w-6 shrink-0 text-info" />
           <div className="text-center min-w-0">
-            <p className="text-xs text-foreground/70 truncate">
+            <p className="text-xs text-muted-foreground truncate">
               {t("purchases.stats.total_purchases")}
             </p>
-            <p className="text-lg font-medium text-blue-300 truncate">
+            <p className="text-lg font-medium text-info truncate">
               {stats.total_purchase_count.toLocaleString()}
             </p>
           </div>
@@ -108,8 +108,8 @@ const PurchaseStats: React.FC<PurchaseStatsProps> = ({ stats, isLoading = false 
           className={cn(
             "w-full flex items-center justify-between py-3 px-2 border-b border-muted-foreground/20 text-[1.05rem]",
             isExpanded
-              ? "font-medium text-accent-amber underline underline-offset-4"
-              : "font-light"
+              ? "font-medium text-primary dark:text-accent-amber underline underline-offset-4"
+              : "font-normal"
           )}
         >
           <span>

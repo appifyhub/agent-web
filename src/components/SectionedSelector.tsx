@@ -94,7 +94,7 @@ const SectionedSelector: React.FC<SectionedSelectorProps> = ({
           <Button
             variant="utility"
             size="icon"
-            className={actionButtonClassName}
+            className={cn(actionButtonClassName, "not-dark:bg-card")}
             onClick={onUndo}
             disabled={disabled || !selectValue}
           >
@@ -165,7 +165,7 @@ const SectionedSelector: React.FC<SectionedSelectorProps> = ({
             // the chevron is lifted out of the flex row and parked in the trailing
             // padding, so the value can never share or overrun its space
             "relative [&>svg]:absolute [&>svg]:end-2 [&>svg]:top-1/2 [&>svg]:-translate-y-1/2",
-            "h-12 w-full min-w-0 flex-1 basis-0 cursor-pointer gap-0 overflow-hidden rounded-xl border-border bg-background/45 ps-2 pe-8 text-sm shadow-none data-[size=default]:h-12 @min-[30rem]:ps-4 @min-[30rem]:pe-9 @min-[30rem]:text-base",
+            "h-12 w-full min-w-0 flex-1 basis-0 cursor-pointer gap-0 overflow-hidden rounded-xl ps-2 pe-8 text-sm shadow-none data-[size=default]:h-12 @min-[30rem]:ps-4 @min-[30rem]:pe-9 @min-[30rem]:text-base",
             triggerClassName
           )}
         >
@@ -216,7 +216,7 @@ const SectionedSelector: React.FC<SectionedSelectorProps> = ({
                       "pointer-events-auto h-auto rounded-full px-2.5 py-1 text-xs font-medium",
                       !section.providerId
                         ? "cursor-not-allowed border-muted-foreground/20 text-muted-foreground/60"
-                        : "cursor-pointer border-accent-amber/30 bg-accent-amber/5 text-accent-amber transition-transform hover:border-accent-amber/50 hover:bg-accent-amber/15 active:scale-95",
+                        : "cursor-pointer border-accent-amber bg-accent-amber/5 text-accent-amber transition-transform hover:bg-accent-amber/15 hover:text-accent-amber active:scale-95",
                     )}
                   >
                     {notConfiguredLabel}
@@ -232,7 +232,7 @@ const SectionedSelector: React.FC<SectionedSelectorProps> = ({
                   className={cn(
                     "cursor-pointer rounded-lg px-3 py-2.5 text-foreground",
                     opt.value === value ? "bg-accent/70" : "",
-                    (!section.isConfigured || !opt.isConfigured) ? "text-muted-foreground/50" : ""
+                    (!section.isConfigured || !opt.isConfigured) ? "text-muted-foreground" : ""
                   )}
                   addon={
                     <>
@@ -265,7 +265,7 @@ const SectionedSelector: React.FC<SectionedSelectorProps> = ({
 
                       {section.isConfigured && !opt.isConfigured && (
                         <div className="flex items-center gap-2 ms-auto ps-2">
-                          <span className="text-xs text-muted-foreground/60 ms-2">
+                          <span className="text-xs text-muted-foreground ms-2">
                             {notConfiguredLabel}
                           </span>
                         </div>

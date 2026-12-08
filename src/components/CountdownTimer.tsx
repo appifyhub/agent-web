@@ -99,8 +99,8 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({
     deltaSeconds <= 60
       ? "border-destructive text-destructive"
       : deltaSeconds <= 180
-        ? "border-accent-amber/45 text-accent-amber"
-        : "border-border bg-surface-subtle/75 text-muted-foreground";
+        ? "border-accent-amber text-accent-amber"
+        : "border-input bg-surface-subtle/75 text-muted-foreground";
   const iconClassName = "size-4 shrink-0";
   const statusIcon = isExpired ? (
     <Link2Off className={iconClassName} />
@@ -218,7 +218,7 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({
           <DialogContent
             showCloseButton={false}
             showOverlay={false}
-            className="block max-h-[calc(100dvh-6.625rem)] w-[calc(100vw-2rem)] max-w-80 gap-0 overflow-x-hidden overflow-y-auto rounded-xl border-border bg-popover p-0 shadow-[0_18px_60px_oklch(0.04_0.01_292/0.45)]"
+            className="block max-h-[calc(100dvh-6.625rem)] w-[calc(100vw-2rem)] max-w-80 gap-0 overflow-x-hidden overflow-y-auto rounded-xl border-border bg-popover p-0 shadow-[0_18px_60px_var(--shadow-deep)]"
             style={{ left: "50vw", top: "5.625rem", translate: "-50% 0" }}
           >
             <SessionDetails

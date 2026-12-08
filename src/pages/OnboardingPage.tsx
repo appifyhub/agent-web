@@ -315,7 +315,7 @@ const OnboardingPage: React.FC = () => {
                   href={TERMS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+                  className="font-medium text-primary underline underline-offset-4 hover:text-accent-strong"
                 >
                   {t("footer.terms")}
                 </a>
@@ -324,7 +324,7 @@ const OnboardingPage: React.FC = () => {
                   href={PRIVACY_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+                  className="font-medium text-primary underline underline-offset-4 hover:text-accent-strong"
                 >
                   {t("footer.privacy")}
                 </a>

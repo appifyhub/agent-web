@@ -95,9 +95,9 @@ const ProvidersCarousel: React.FC<ProvidersCarouselProps> = ({
                     variant="ghost"
                     onClick={() => api?.scrollPrev()}
                     aria-label={t("back")}
-                    className="group absolute inset-y-0 start-0 z-10 hidden h-auto w-20 cursor-pointer items-center justify-start rounded-none bg-gradient-to-r from-[oklch(0.16_0.021_292)] to-transparent ps-4 hover:from-[oklch(0.12_0.018_292)] hover:bg-transparent dark:hover:bg-transparent sm:flex"
+                    className="group absolute inset-y-0 start-0 z-10 hidden h-auto w-20 cursor-pointer items-center justify-start rounded-none bg-linear-to-r from-surface-raised to-transparent ps-4 hover:from-surface-subtle hover:bg-transparent focus-visible:inset-ring-2 focus-visible:inset-ring-ring focus-visible:ring-0 focus-visible:ring-offset-0 rtl:bg-linear-to-l dark:hover:bg-transparent sm:flex"
                   >
-                    <ChevronsLeft className="h-5 w-5 text-foreground/50 transition-all duration-200 group-hover:text-foreground/90 group-hover:drop-shadow-[0_0_6px_oklch(0.6_0.15_285/0.6)]" />
+                    <ChevronsLeft className="h-5 w-5 text-muted-foreground transition-colors group-hover:text-foreground rtl:rotate-180" />
                   </Button>
                 )}
                 {canScrollNext && !disabled && (
@@ -106,9 +106,9 @@ const ProvidersCarousel: React.FC<ProvidersCarouselProps> = ({
                     variant="ghost"
                     onClick={() => api?.scrollNext()}
                     aria-label={t("next")}
-                    className="group absolute inset-y-0 end-0 z-10 hidden h-auto w-20 cursor-pointer items-center justify-end rounded-none bg-gradient-to-l from-[oklch(0.16_0.021_292)] to-transparent pe-4 hover:from-[oklch(0.12_0.018_292)] hover:bg-transparent dark:hover:bg-transparent sm:flex"
+                    className="group absolute inset-y-0 end-0 z-10 hidden h-auto w-20 cursor-pointer items-center justify-end rounded-none bg-linear-to-l from-surface-raised to-transparent pe-4 hover:from-surface-subtle hover:bg-transparent focus-visible:inset-ring-2 focus-visible:inset-ring-ring focus-visible:ring-0 focus-visible:ring-offset-0 rtl:bg-linear-to-r dark:hover:bg-transparent sm:flex"
                   >
-                    <ChevronsRight className="h-5 w-5 text-foreground/50 transition-all duration-200 group-hover:text-foreground/90 group-hover:drop-shadow-[0_0_6px_oklch(0.6_0.15_285/0.6)]" />
+                    <ChevronsRight className="h-5 w-5 text-muted-foreground transition-colors group-hover:text-foreground rtl:rotate-180" />
                   </Button>
                 )}
 
@@ -183,7 +183,7 @@ const ProvidersCarousel: React.FC<ProvidersCarouselProps> = ({
                     href={provider.token_management_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ms-1 inline-flex items-center gap-2 text-sm text-blue-200/80 underline underline-offset-3 decoration-blue-300/40 transition-colors hover:text-blue-100"
+                    className="ms-1 inline-flex items-center gap-2 text-sm text-info underline underline-offset-3 decoration-info/70 transition-colors hover:text-info-strong"
                   >
                     {t("where_is_my_key", {
                       providerName: provider.name,

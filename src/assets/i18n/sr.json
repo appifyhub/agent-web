@@ -230,6 +230,13 @@
     "resources": "Resursi",
     "people": "Društveno"
   },
+  "appearance": {
+    "title": "Izgled",
+    "trigger_label": "Izgled: {preference}",
+    "system": "Kao u sistemu",
+    "light": "Svetao",
+    "dark": "Taman"
+  },
   "navigation": {
     "title": "Navigacija",
     "show_session_timer": "Prikaži preostalo vreme sesije",
@@ -449,7 +456,7 @@
         "description": "Cena isporuke odgovora agenta putem platforme za dopisivanje."
       },
       "deprecated": {
-        "title": "Zastarelo",
+        "title": "Obustavljeno",
         "description": "Ovaj alat ili funkcija je zastarela i može biti uklonjena u budućim verzijama."
       },
       "videos_gen": {

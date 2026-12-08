@@ -60,10 +60,10 @@ const getInstallStepText = (id: InstallOptionId): string => {
 };
 
 const BODY_TEXT_CLASS =
-  "text-[1.05rem] font-light md:text-justify [hyphens:auto] opacity-80";
+  "text-[1.05rem] font-normal text-muted-foreground md:text-justify [hyphens:auto]";
 
 const INSTALL_LINK_CLASS =
-  "font-medium text-primary underline underline-offset-4 hover:text-primary/80";
+  "font-medium text-primary underline underline-offset-4 hover:text-accent-strong";
 
 const formatInstallText = (
   text: string,
@@ -235,8 +235,8 @@ const CommandLinePage: React.FC = () => {
   const isBlocked = !!error?.isBlocker;
   const formattedKey = connectKey ? formatConnectKey(connectKey) : null;
   const aliasNote = formatInstallText(t("command_line.install_alias_note"), {
-    cliAlias: <code dir="ltr" className="font-mono text-accent-amber">{COMMAND_LINE_ALIAS}</code>,
-    cliName: <code dir="ltr" className="font-mono text-accent-amber">{COMMAND_LINE_NAME}</code>,
+    cliAlias: <code dir="ltr" className="font-mono text-primary dark:text-accent-amber">{COMMAND_LINE_ALIAS}</code>,
+    cliName: <code dir="ltr" className="font-mono text-primary dark:text-accent-amber">{COMMAND_LINE_NAME}</code>,
   });
   const packageManagerNote = formatInstallText(t("command_line.install_manager_note"), {
     packageManager: (
@@ -288,8 +288,8 @@ const CommandLinePage: React.FC = () => {
       </p>
       <p className={BODY_TEXT_CLASS}>
         {formatInstallText(t("command_line.install_manual_steps"), {
-          archiveType: <code dir="ltr" className="font-mono text-accent-amber">{selectedOs === "windows" ? ".zip" : ".tar.gz"}</code>,
-          cliName: <code dir="ltr" className="font-mono text-accent-amber">{COMMAND_LINE_NAME}{selectedOs === "windows" ? ".exe" : ""}</code>,
+          archiveType: <code dir="ltr" className="font-mono text-primary dark:text-accent-amber">{selectedOs === "windows" ? ".zip" : ".tar.gz"}</code>,
+          cliName: <code dir="ltr" className="font-mono text-primary dark:text-accent-amber">{COMMAND_LINE_NAME}{selectedOs === "windows" ? ".exe" : ""}</code>,
         })}
       </p>
       {selectedOs === "macos" && (
@@ -345,14 +345,19 @@ const CommandLinePage: React.FC = () => {
               { value: "windows", icon: Grid2X2, title: t("command_line.os_windows") },
             ]}
           />
-          <Accordion type="single" collapsible defaultValue="package-managers">
+          <Accordion
+            type="single"
+            collapsible
+            defaultValue="package-managers"
+            className="not-dark:[--info:#367cc4] not-dark:[--info-strong:#2466ad]"
+          >
             <AccordionItem value="package-managers" className="border-border/60">
-              <AccordionTrigger className="group rounded-none px-5 py-4 text-left hover:no-underline data-[state=open]:bg-blue-300/5 sm:rounded-md sm:px-7 sm:py-5 sm:data-[state=open]:mt-[0.5rem] [&>svg]:size-5 [&>svg]:self-center [&>svg]:translate-y-0 [&[data-state=open]>svg]:text-blue-200">
+              <AccordionTrigger className="group rounded-none px-5 py-4 text-left hover:no-underline data-[state=open]:bg-info/5 sm:rounded-md sm:px-7 sm:py-5 sm:data-[state=open]:mt-[0.5rem] [&>svg]:size-5 [&>svg]:self-center [&>svg]:translate-y-0 [&[data-state=open]>svg]:text-info-strong">
                 <span className="flex min-w-0 items-center gap-5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-blue-300/25 bg-blue-300/8">
-                    <Package className="h-5 w-5 text-blue-200" />
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-info/25 bg-info/8">
+                    <Package className="h-5 w-5 text-info-strong" />
                   </span>
-                  <span className="text-base font-semibold tracking-tight text-foreground transition-colors group-data-[state=open]:text-blue-200">
+                  <span className="text-base font-semibold tracking-tight text-foreground transition-colors group-data-[state=open]:text-info-strong">
                     {t("command_line.install_manager_title")}
                   </span>
                 </span>
@@ -367,12 +372,12 @@ const CommandLinePage: React.FC = () => {
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="manual" className="border-border/60">
-              <AccordionTrigger className="group rounded-none px-5 py-4 text-left hover:no-underline data-[state=open]:bg-blue-300/5 sm:rounded-md sm:px-7 sm:py-5 sm:data-[state=open]:mt-[0.5rem] [&>svg]:size-5 [&>svg]:self-center [&>svg]:translate-y-0 [&[data-state=open]>svg]:text-blue-200">
+              <AccordionTrigger className="group rounded-none px-5 py-4 text-left hover:no-underline data-[state=open]:bg-info/5 sm:rounded-md sm:px-7 sm:py-5 sm:data-[state=open]:mt-[0.5rem] [&>svg]:size-5 [&>svg]:self-center [&>svg]:translate-y-0 [&[data-state=open]>svg]:text-info-strong">
                 <span className="flex min-w-0 items-center gap-5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-blue-300/25 bg-blue-300/8">
-                    <Download className="h-5 w-5 text-blue-200" />
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-info/25 bg-info/8">
+                    <Download className="h-5 w-5 text-info-strong" />
                   </span>
-                  <span className="text-base font-semibold tracking-tight text-foreground transition-colors group-data-[state=open]:text-blue-200">
+                  <span className="text-base font-semibold tracking-tight text-foreground transition-colors group-data-[state=open]:text-info-strong">
                     {t("command_line.install_manual_title")}
                   </span>
                 </span>
@@ -382,7 +387,7 @@ const CommandLinePage: React.FC = () => {
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="verify" className="border-border/60">
-              <AccordionTrigger className="group rounded-none px-5 py-4 text-left text-success hover:no-underline data-[state=open]:bg-success/5 sm:rounded-md sm:px-7 sm:py-5 sm:data-[state=open]:mt-[0.5rem] [&>svg]:size-5 [&>svg]:self-center [&>svg]:translate-y-0 [&>svg]:text-success">
+              <AccordionTrigger className="group rounded-none px-5 py-4 text-left text-success hover:no-underline data-[state=open]:bg-success/5 not-dark:[--success:#287e57] sm:rounded-md sm:px-7 sm:py-5 sm:data-[state=open]:mt-[0.5rem] [&>svg]:size-5 [&>svg]:self-center [&>svg]:translate-y-0 [&>svg]:text-success">
                 <span className="flex min-w-0 items-center gap-5">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-success/25 bg-success/8">
                     <CircleCheck className="h-5 w-5 text-success" />
@@ -411,7 +416,7 @@ const CommandLinePage: React.FC = () => {
               </Label>
               <CopyableCommand
                 command={formattedKey}
-                textClassName="text-accent-amber"
+                textClassName="text-primary dark:text-accent-amber"
                 onCopied={handleCopyKey}
                 onCopyFailed={handleCopyFailed}
                 copyDisabled={isBlocked || isCopyDisabled}
@@ -422,7 +427,7 @@ const CommandLinePage: React.FC = () => {
                     <Button
                       variant="outline"
                       size="icon"
-                      className="bg-surface-raised/50 border border-border/60 rounded-xl h-12 w-12 cursor-pointer"
+                      className="bg-surface-raised/50 border-border/80 rounded-xl h-12 w-12 cursor-pointer"
                       onClick={handleRegenerateKey}
                       disabled={isBlocked || isRegenerating}
                     >

@@ -55,12 +55,12 @@ export const ErrorMessage: React.FC<ErrorMessageProps> = ({
   const alertContent = (
     <Alert
       aria-hidden={isBlocker || undefined}
-      className="relative w-full space-y-2 overflow-hidden rounded-xl border-destructive/35 bg-card px-6 py-4 shadow-2xl shadow-black/60"
+      className="relative w-full space-y-2 overflow-hidden rounded-xl border-destructive/70 bg-card px-6 py-4 shadow-2xl shadow-scrim/35"
     >
       {!isBlocker && onDismiss && (
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-foreground/10">
           <div
-            className="h-full bg-destructive/35 transition-all duration-16 linear"
+            className="h-full bg-destructive transition-all duration-16 linear"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -85,7 +85,7 @@ export const ErrorMessage: React.FC<ErrorMessageProps> = ({
     return (
       <Dialog open>
         <DialogPortal>
-          <DialogOverlay className="z-[100] bg-black/80" />
+          <DialogOverlay className="z-[100] bg-scrim/80" />
         </DialogPortal>
         <DialogContent
           showCloseButton={false}

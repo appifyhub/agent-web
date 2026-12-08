@@ -71,7 +71,7 @@ const CopyableCommand: React.FC<CopyableCommandProps> = ({
           <Button
             variant="outline"
             size="icon"
-            className="bg-surface-raised/50 border border-border/60 rounded-xl h-12 w-12 cursor-pointer"
+            className="bg-surface-raised/50 border-border/80 rounded-xl h-12 w-12 cursor-pointer"
             onClick={handleCopy}
             disabled={copyDisabled}
           >
