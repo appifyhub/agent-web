@@ -230,6 +230,13 @@
     "resources": "संसाधन",
     "people": "सामाजिक"
   },
+  "appearance": {
+    "title": "दिखावट",
+    "trigger_label": "दिखावट: {preference}",
+    "system": "सिस्टम के अनुसार",
+    "light": "हल्की",
+    "dark": "गहरी"
+  },
   "navigation": {
     "title": "नेविगेशन",
     "show_session_timer": "शेष सत्र समय दिखाएँ",

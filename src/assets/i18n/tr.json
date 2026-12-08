@@ -230,6 +230,13 @@
     "resources": "Kaynaklar",
     "people": "Sosyal"
   },
+  "appearance": {
+    "title": "Görünüm",
+    "trigger_label": "Görünüm: {preference}",
+    "system": "Sistem",
+    "light": "Açık",
+    "dark": "Koyu"
+  },
   "navigation": {
     "title": "Gezinti",
     "show_session_timer": "Kalan oturum süresini göster",
