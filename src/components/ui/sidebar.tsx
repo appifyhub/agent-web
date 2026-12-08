@@ -467,7 +467,7 @@ function SidebarMenuText({
 }
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button mx-auto flex w-full items-center gap-2 overflow-hidden rounded-lg px-3 py-2 text-left text-sm text-sidebar-foreground/72 outline-none ring-sidebar-ring transition-[width,height,padding,color,background-color] duration-200 ease-linear hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 disabled:pointer-events-none data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-primary group-data-[collapsible=icon]:size-10! [&>svg]:size-4 [&>svg]:shrink-0",
+  "peer/menu-button mx-auto flex w-full items-center gap-2 overflow-hidden rounded-lg px-3 py-2 text-left text-sm text-sidebar-foreground/(--sidebar-label-opacity) outline-none ring-sidebar-ring transition-[width,height,padding,color,background-color] duration-200 ease-linear hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 disabled:pointer-events-none data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-primary data-[active=true]:inset-ring-1 data-[active=true]:inset-ring-sidebar-primary group-data-[collapsible=icon]:size-10! [&>svg]:size-4 [&>svg]:shrink-0",
   {
     variants: {
       size: {

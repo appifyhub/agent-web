@@ -208,21 +208,21 @@ export default function HelpPage() {
       userSettings?.are_policies_accepted &&
       !settingsError ? (
         <>
-          <section className="relative overflow-hidden rounded-2xl border border-border/80 bg-surface-raised/78 shadow-[0_18px_70px_oklch(0.05_0.01_292/0.18)]">
+          <section className="relative overflow-hidden rounded-2xl border border-border/80 bg-surface-raised/78 shadow-[0_18px_70px_var(--shadow-soft)]">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(38rem_18rem_at_0%_0%,oklch(0.42_0.12_285/22%),transparent_72%)]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--section-header-glow-width)_18rem_at_0%_0%,color-mix(in_oklab,var(--section-header-glow)_30%,transparent),transparent_76%)] dark:bg-[radial-gradient(38rem_18rem_at_0%_0%,color-mix(in_oklab,var(--indigo-glow)_22%,transparent),transparent_72%)]"
             />
             <div className="relative px-5 py-7 sm:px-8 sm:py-9">
               <h2 className="max-w-3xl text-[clamp(1.45rem,4vw,2.35rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-foreground">
                 {t("help_page.intro_title", { botName })}
               </h2>
-              <p className="mt-[1rem] max-w-3xl text-base leading-relaxed font-light text-foreground/75 md:text-justify [hyphens:auto]">
+              <p className="mt-[1rem] max-w-3xl text-base leading-relaxed font-normal text-foreground/75 md:text-justify [hyphens:auto]">
                 {t("help_page.intro_description")}
               </p>
             </div>
-            <div className="relative border-t border-border/60 bg-[oklch(0.22_0.02_292)] px-5 py-5 sm:px-8">
-              <p className="font-mono text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-blue-200">
+            <div className="relative border-t border-border/60 bg-surface-detail px-5 py-5 sm:px-8">
+              <p className="font-mono text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-info-strong">
                 {t("help_page.principle_label")}
               </p>
               <p className="mt-[0.5rem] text-lg font-semibold tracking-tight text-foreground">
@@ -264,16 +264,16 @@ export default function HelpPage() {
                       value={guideId}
                       className="border-border/60"
                     >
-                      <AccordionTrigger className="group rounded-none px-5 py-4 text-left hover:no-underline data-[state=open]:bg-blue-300/5 sm:rounded-md sm:px-7 sm:py-5 sm:data-[state=open]:mt-[0.5rem] [&>svg]:size-5 [&>svg]:self-center [&>svg]:translate-y-0 [&[data-state=open]>svg]:text-blue-200">
+                      <AccordionTrigger className="group rounded-none px-5 py-4 text-left hover:no-underline data-[state=open]:bg-info/5 not-dark:[--info:#2769ad] not-dark:[--info-strong:#2466ad] not-dark:data-[state=open]:bg-[#eef6ff] sm:rounded-md sm:px-7 sm:py-5 sm:data-[state=open]:mt-[0.5rem] [&>svg]:size-5 [&>svg]:self-center [&>svg]:translate-y-0 [&[data-state=open]>svg]:text-info-strong">
                         <span className="flex min-w-0 items-center gap-5">
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-blue-300/25 bg-blue-300/8">
-                            <Icon className="h-5 w-5 text-blue-200" />
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-info/25 bg-info/8">
+                            <Icon className="h-5 w-5 text-info-strong" />
                           </span>
                           <span className="min-w-0">
-                            <span className="block text-base font-semibold tracking-tight text-foreground transition-colors group-data-[state=open]:text-blue-200">
+                            <span className="block text-base font-semibold tracking-tight text-foreground transition-colors group-data-[state=open]:text-info-strong">
                               {guideCopy[guideId].title}
                             </span>
-                            <span className="mt-1 block text-[0.92rem] leading-relaxed font-normal text-foreground/68 transition-colors group-data-[state=open]:text-blue-200/75">
+                            <span className="mt-1 block text-[0.92rem] leading-relaxed font-normal text-muted-foreground transition-colors group-data-[state=open]:text-info">
                               {guideCopy[guideId].summary}
                             </span>
                           </span>
@@ -282,8 +282,8 @@ export default function HelpPage() {
                       <AccordionContent className="px-5 pt-[1.25rem] pb-[1.5rem] sm:px-7 sm:pt-[1.5rem] sm:pb-[1.75rem]">
                         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(13rem,0.62fr)]">
                           <div className="space-y-5">
-                            <blockquote className="border-s-2 border-accent-amber/45 ps-4">
-                              <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.07em] text-accent-amber">
+                            <blockquote className="border-s-2 border-primary/45 ps-4 dark:border-accent-amber/45">
+                              <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.07em] text-primary dark:text-accent-amber">
                                 {t("help_page.example")}
                               </p>
                               <p className="mt-[0.5rem] text-sm leading-relaxed text-foreground/90">
@@ -294,13 +294,13 @@ export default function HelpPage() {
                               <h3 className="font-mono text-[0.72rem] font-semibold uppercase tracking-[0.07em] text-foreground">
                                 {t("help_page.how_it_works")}
                               </h3>
-                              <p className="mt-[0.5rem] text-[0.95rem] leading-relaxed font-light text-foreground/75 md:text-justify [hyphens:auto]">
+                              <p className="mt-[0.5rem] text-[0.95rem] leading-relaxed font-normal text-foreground/75 md:text-justify [hyphens:auto]">
                                 {guideCopy[guideId].guide}
                               </p>
                             </div>
                           </div>
-                          <aside className="rounded-xl border border-border/60 bg-[oklch(0.22_0.02_292)] p-[1rem]">
-                            <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.07em] text-blue-200">
+                          <aside className="rounded-xl border border-border/60 bg-surface-detail p-[1rem]">
+                            <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.07em] text-info-strong">
                               {t("help_page.keep_in_mind")}
                             </p>
                             <p className="mt-[0.5rem] text-[0.95rem] leading-relaxed text-foreground/72">

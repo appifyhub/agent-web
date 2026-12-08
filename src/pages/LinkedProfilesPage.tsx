@@ -435,14 +435,13 @@ const LinkedProfilesPage: React.FC = () => {
         !isMyKeySectionOpen && !isInfoDismissed ? (
           <WarningBanner
             message={t("linked_profiles.main_info", { botName })}
-            icon={<Info className="h-5.5 w-5.5 text-blue-300/70 shrink-0" />}
-            borderColor="border-blue-300/40"
+            icon={<Info className="h-5.5 w-5.5 text-info shrink-0" />}
+            borderColor="border-info/70"
             onDismiss={() => setIsInfoDismissed(true)}
           />
         ) : isMyKeySectionOpen && !isKeyWarningDismissed ? (
           <WarningBanner
             message={t("linked_profiles.key_warning")}
-            borderColor="border-red-300/60"
             onDismiss={() => setIsKeyWarningDismissed(true)}
           />
         ) : null
@@ -460,7 +459,7 @@ const LinkedProfilesPage: React.FC = () => {
                   <TooltipTrigger asChild>
                     <Button
                       variant="outline"
-                      className="bg-surface-raised/50 border border-border/60 rounded-full cursor-pointer h-6 w-6 p-0"
+                      className="bg-surface-raised/50 border-border/80 rounded-full cursor-pointer h-6 w-6 p-0"
                       onClick={handlePaste}
                       disabled={!!error?.isBlocker || isConnecting}
                     >
@@ -473,7 +472,7 @@ const LinkedProfilesPage: React.FC = () => {
                   <TooltipTrigger asChild>
                     <Button
                       variant="outline"
-                      className="bg-surface-raised/50 border border-border/60 rounded-full cursor-pointer h-6 w-6 p-0"
+                      className="bg-surface-raised/50 border-border/80 rounded-full cursor-pointer h-6 w-6 p-0"
                       onClick={() => setInputConnectKey("")}
                       disabled={!!error?.isBlocker || isConnecting || !inputConnectKey}
                     >
@@ -528,14 +527,14 @@ const LinkedProfilesPage: React.FC = () => {
         </SettingsSection>
       ) : connectKey ? (
         <SettingsSection contentClassName="gap-6">
-          <p className="text-[1.05rem] font-light md:text-justify [hyphens:auto] opacity-80">
+          <p className="text-[1.05rem] font-normal md:text-justify [hyphens:auto] opacity-80">
             {t("linked_profiles.my_key_info")}
           </p>
 
           <CopyableCommand
             command={formatConnectKey(connectKey)}
             textRef={copyKeyRef}
-            textClassName="text-accent-amber"
+            textClassName="text-primary dark:text-accent-amber"
             onCopy={handleCopyKey}
             onCopyFailed={() => setIsCopyDisabled(true)}
             copyDisabled={!!error?.isBlocker || isCopyDisabled}
@@ -548,7 +547,7 @@ const LinkedProfilesPage: React.FC = () => {
                   <Button
                     variant="outline"
                     size="icon"
-                    className="bg-surface-raised/50 border border-border/60 rounded-xl h-12 w-12 cursor-pointer"
+                    className="bg-surface-raised/50 border-border/80 rounded-xl h-12 w-12 cursor-pointer"
                     onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleShareKey(formatConnectKey(connectKey)); }}
                     disabled={!!error?.isBlocker || isShareDisabled}
                   >
@@ -563,7 +562,7 @@ const LinkedProfilesPage: React.FC = () => {
                 <Button
                   variant="outline"
                   size="icon"
-                  className="bg-surface-raised/50 border border-border/60 rounded-xl h-12 w-12 cursor-pointer"
+                  className="bg-surface-raised/50 border-border/80 rounded-xl h-12 w-12 cursor-pointer"
                   onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleRegenerateKey(); }}
                   disabled={!!error?.isBlocker || isRegenerating}
                 >
@@ -574,7 +573,7 @@ const LinkedProfilesPage: React.FC = () => {
             </Tooltip>
           </CopyableCommand>
 
-          <p className="text-[1.05rem] font-light md:text-justify [hyphens:auto] opacity-80">
+          <p className="text-[1.05rem] font-normal md:text-justify [hyphens:auto] opacity-80">
             {t("linked_profiles.command_info", { botName })}
           </p>
 
@@ -593,7 +592,7 @@ const LinkedProfilesPage: React.FC = () => {
                     <Button
                       variant="outline"
                       size="icon"
-                      className="bg-surface-raised/50 border border-border/60 rounded-xl h-12 w-12 cursor-pointer"
+                      className="bg-surface-raised/50 border-border/80 rounded-xl h-12 w-12 cursor-pointer"
                       onClick={handleShareCommand}
                       disabled={!!error?.isBlocker || isShareDisabled}
                     >
@@ -606,7 +605,7 @@ const LinkedProfilesPage: React.FC = () => {
             }
           />
 
-          <p className="text-[1.05rem] font-light md:text-justify [hyphens:auto] opacity-80">
+          <p className="text-[1.05rem] font-normal md:text-justify [hyphens:auto] opacity-80">
             {t("linked_profiles.chat_command_info", { botName })}
           </p>
 
@@ -625,7 +624,7 @@ const LinkedProfilesPage: React.FC = () => {
                     <Button
                       variant="outline"
                       size="icon"
-                      className="bg-surface-raised/50 border border-border/60 rounded-xl h-12 w-12 cursor-pointer"
+                      className="bg-surface-raised/50 border-border/80 rounded-xl h-12 w-12 cursor-pointer"
                       onClick={handleShareChat}
                       disabled={!!error?.isBlocker || isShareDisabled}
                     >

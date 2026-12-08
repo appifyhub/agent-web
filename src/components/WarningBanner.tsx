@@ -23,7 +23,7 @@ interface WarningBannerProps {
 const WarningBanner: React.FC<WarningBannerProps> = ({
   message,
   icon,
-  borderColor = "border-red-300/60",
+  borderColor = "border-destructive/40 dark:border-destructive/70",
   onDismiss,
   destructiveLabel,
   destructiveOnClick,
@@ -36,7 +36,7 @@ const WarningBanner: React.FC<WarningBannerProps> = ({
   secondaryIcon,
 }) => {
   const defaultIcon = (
-    <AlertTriangle className="h-5.5 w-5.5 text-red-300/70 shrink-0" />
+    <AlertTriangle className="h-5.5 w-5.5 text-destructive shrink-0" />
   );
   const buttons = [
     {
@@ -75,7 +75,7 @@ const WarningBanner: React.FC<WarningBannerProps> = ({
       )}>
         <div className="flex items-center gap-4 flex-1">
           {icon ?? defaultIcon}
-          <p className="text-base font-light text-foreground/90 leading-relaxed flex-1 md:text-justify [hyphens:auto]">
+          <p className="text-base font-normal text-foreground/90 leading-relaxed flex-1 md:text-justify [hyphens:auto]">
             {message}
           </p>
         </div>
@@ -98,7 +98,11 @@ const WarningBanner: React.FC<WarningBannerProps> = ({
               key={button.type}
               variant={button.variant}
               size="default"
-              className="flex-1"
+              className={cn(
+                "flex-1",
+                button.type === "destructive" &&
+                  "not-dark:bg-[#f1b3bb] not-dark:text-[#781e34] not-dark:hover:bg-[#eaa0ac]",
+              )}
               onClick={button.onClick}
             >
               {button.icon}

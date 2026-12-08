@@ -145,7 +145,7 @@ export function buildSponsoredBlockerError(
   user_id: string,
 ): PageError {
   const sponsorshipsUrl = `/${lang_iso_code}/user/${user_id}/sponsorships${window.location.search}`;
-  const linkStyle = "underline text-amber-100 hover:text-white";
+  const linkStyle = "text-info underline underline-offset-3 decoration-info/70 hover:text-info-strong dark:text-accent-amber dark:underline-offset-4 dark:decoration-current dark:hover:text-foreground";
   const sponsorshipsLinkHtml = `<a href="${sponsorshipsUrl}" class="${linkStyle}">${t("sponsorships")}</a>`;
   const htmlMessage = t("errors.sponsored_user", { sponsorshipsLink: sponsorshipsLinkHtml });
   return PageError.blockerWithHtml(

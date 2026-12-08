@@ -61,13 +61,13 @@ const LanguageDropdown: React.FC<LanguageDropdownProps> = ({
             onClick={() => onLangChange?.(lang.isoCode)}
             className={cn(
               "cursor-pointer rounded-lg px-3 py-2.5 text-foreground",
-              lang.isoCode === selectedLanguage.isoCode ? "bg-accent" : "",
+              lang.isoCode === selectedLanguage.isoCode ? "bg-accent data-[disabled]:opacity-100" : "",
             )}
             disabled={lang.isoCode === selectedLanguage.isoCode}
           >
             <LanguageItemContent lang={lang} />
             {lang.isoCode === selectedLanguage.isoCode && (
-              <CheckIcon className="ms-2 h-4 w-4" />
+              <CheckIcon className="ms-2 h-4 w-4 text-primary" />
             )}
           </DropdownMenuItem>
         ))}

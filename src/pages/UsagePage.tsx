@@ -466,13 +466,13 @@ const UsagePage: React.FC = () => {
         <>
           {userSettings && (
             <div className="flex items-center justify-center gap-2 text-lg mt-[0.5rem]">
-              <span className="text-muted-foreground font-light">
+              <span className="text-muted-foreground font-normal">
                 {t("usage.credit_balance", { balance: "" }).trim()}
               </span>
-              <span className="text-accent-amber font-mono font-medium">
+              <span className="text-credit font-mono font-medium not-dark:text-[1.1875rem] not-dark:font-bold">
                 {userSettings.credit_balance.toFixed(2)}
               </span>
-              <BadgeCent strokeWidth={1.5} className="h-5 w-5 text-accent-amber" />
+              <BadgeCent strokeWidth={1.5} className="h-5 w-5 text-credit" />
             </div>
           )}
 
@@ -548,8 +548,8 @@ const UsagePage: React.FC = () => {
           <div className="flex flex-col space-y-6">
             {usageRecords.length === 0 ? (
               <div className="flex flex-col items-center space-y-10 text-center mt-12">
-                <ChartNoAxesCombined className="h-12 w-12 text-accent-amber" />
-                <p className="text-foreground/80 font-light">
+                <ChartNoAxesCombined className="h-12 w-12 text-primary dark:text-accent-amber" />
+                <p className="text-foreground/80 font-normal">
                   {t("usage.no_records_found")}
                 </p>
               </div>

@@ -73,7 +73,6 @@ const ProductPickerContent: React.FC<ProductPickerContentProps> = ({
     label: string;
     optionId: string;
     icon: React.ReactNode;
-    itemClassName: string;
   };
   const ctaItems: CtaItem[] = [];
   if (donationProduct) {
@@ -81,8 +80,7 @@ const ProductPickerContent: React.FC<ProductPickerContentProps> = ({
       url: donationProduct.url,
       label: getProductLabel(donationProduct),
       optionId: getProductSlug(donationProduct.credits) ?? "donation",
-      icon: <Coffee className="h-4 w-4 shrink-0 text-teal-200" />,
-      itemClassName: "bg-[oklch(0.25_0.06_160)]/60 border border-teal-400/20",
+      icon: <Coffee className="h-4 w-4 shrink-0 text-support" />,
     });
   }
   if (shopUrl) {
@@ -90,8 +88,7 @@ const ProductPickerContent: React.FC<ProductPickerContentProps> = ({
       url: shopUrl,
       label: t("products.shop.open_shop"),
       optionId: "shop",
-      icon: <InfinityIcon className="h-4 w-4 shrink-0 text-teal-200" />,
-      itemClassName: "bg-[oklch(0.25_0.06_160)]/60 border border-teal-400/20",
+      icon: <InfinityIcon className="h-4 w-4 shrink-0 text-support" />,
     });
   }
 
@@ -115,16 +112,15 @@ const ProductPickerContent: React.FC<ProductPickerContentProps> = ({
                 onClose();
               }}
               className={cn(
-                "flex items-center justify-between px-5 py-4 border cursor-pointer w-full",
+                "group flex items-center justify-between px-5 py-4 border border-input bg-support-surface hover:bg-support/16 cursor-pointer w-full focus-visible:inset-ring-2 focus-visible:inset-ring-ring focus-visible:outline-hidden",
                 getListItemClasses(index, ctaItems.length),
-                item.itemClassName,
               )}
             >
               <div className="flex items-center gap-3">
                 {item.icon}
-                <span className="text-sm font-medium">{item.label}</span>
+                <span className="text-sm font-medium group-hover:underline">{item.label}</span>
               </div>
-              <ExternalLink className="h-4 w-4 text-teal-200 hover:text-teal-100 transition-colors shrink-0" />
+              <ExternalLink className="h-4 w-4 text-support shrink-0" />
             </a>
           ))}
         </div>
@@ -132,7 +128,7 @@ const ProductPickerContent: React.FC<ProductPickerContentProps> = ({
 
       {creditPacks.length > 0 && (
         <>
-          <h3 className="text-sm font-medium uppercase tracking-wider px-1 text-blue-300">
+          <h3 className="text-sm font-medium uppercase tracking-wider px-1 text-info">
             {t("products.shop.credit_packs")}
           </h3>
           <div className="flex flex-col space-y-0">
@@ -152,17 +148,17 @@ const ProductPickerContent: React.FC<ProductPickerContentProps> = ({
                   onClose();
                 }}
                 className={cn(
-                  "flex items-center justify-between px-5 py-4 bg-surface-subtle/50 border cursor-pointer w-full",
+                  "group flex items-center justify-between px-5 py-4 bg-surface-subtle/50 hover:bg-surface-detail border border-input cursor-pointer w-full focus-visible:inset-ring-2 focus-visible:inset-ring-ring focus-visible:outline-hidden",
                   getListItemClasses(index, creditPacks.length),
                 )}
               >
                 <div className="flex items-center gap-3">
-                  <PackagePlus className="h-4 w-4 shrink-0 text-blue-300" />
-                  <span className="text-sm font-medium">
+                  <PackagePlus className="h-4 w-4 shrink-0 text-info" />
+                  <span className="text-sm font-medium group-hover:underline">
                     {getProductLabel(product)}
                   </span>
                 </div>
-                <ExternalLink className="h-4 w-4 text-blue-300 hover:text-blue-400 transition-colors shrink-0" />
+                <ExternalLink className="h-4 w-4 text-info shrink-0" />
               </a>
             ))}
           </div>
@@ -193,17 +189,17 @@ const ProductPickerDialog: React.FC<ProductPickerDialogProps> = ({
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent
-          className="flex max-h-[calc(100dvh-3rem)] flex-col overflow-hidden rounded-3xl border border-border/80 bg-card/90 p-[2.5rem] sm:max-w-[500px]"
+          className="flex max-h-[calc(100dvh-3rem)] flex-col overflow-hidden rounded-3xl border border-border/80 bg-card/90 p-[2.5rem] text-card-foreground sm:max-w-[500px]"
           showCloseButton={false}
         >
-          <DialogClose className="absolute top-8 right-8 bg-surface-raised/50 border border-border/60 rounded-full cursor-pointer h-7 w-7 flex items-center justify-center">
+          <DialogClose className="absolute top-8 end-8 bg-surface-raised/50 border border-input rounded-full cursor-pointer h-7 w-7 flex items-center justify-center focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-hidden">
             <X className="h-4 w-4" />
             <span className="sr-only">{t("close")}</span>
           </DialogClose>
           <DialogHeader>
             <div className="flex items-center gap-3">
               <ShoppingCart className="w-5 h-5 opacity-80 shrink-0" />
-              <DialogTitle className="text-white">{t("products.shop.title")}</DialogTitle>
+              <DialogTitle>{t("products.shop.title")}</DialogTitle>
             </div>
           </DialogHeader>
           <div className="min-h-0 overflow-y-auto pe-1">
@@ -221,11 +217,11 @@ const ProductPickerDialog: React.FC<ProductPickerDialogProps> = ({
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className="bg-card/90 border border-border/80 p-[1rem] pb-[max(2rem,env(safe-area-inset-bottom))] rounded-t-3xl">
+      <DrawerContent className="bg-card/90 border border-border/80 p-[1rem] pb-[max(2rem,env(safe-area-inset-bottom))] rounded-t-3xl text-card-foreground">
         <DrawerHeader className="mt-[2rem]">
           <div className="flex items-center gap-3">
             <ShoppingCart className="w-5 h-5 opacity-80 shrink-0" />
-            <DrawerTitle className="text-white">{t("products.shop.title")}</DrawerTitle>
+            <DrawerTitle>{t("products.shop.title")}</DrawerTitle>
           </div>
         </DrawerHeader>
         <ProductPickerContent

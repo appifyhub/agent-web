@@ -43,8 +43,8 @@ const ProviderTabs: React.FC<ProviderTabsProps> = ({
               className={cn(
                 "h-8 w-8 cursor-pointer rounded-full border transition-all duration-200",
                 selectedIndex === index
-                  ? "border-foreground/60 opacity-100"
-                  : "border-border/40 opacity-40 hover:opacity-70",
+                  ? "border-primary bg-accent hover:bg-accent"
+                  : "border-transparent hover:border-input",
               )}
             >
               <div className="h-4 w-4">

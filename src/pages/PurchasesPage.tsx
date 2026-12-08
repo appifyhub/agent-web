@@ -368,7 +368,7 @@ const PurchasesPage: React.FC = () => {
           <>
             <div className="space-y-4">
               <div className="flex items-center justify-between w-full max-w-2xl">
-                <Label className="ps-2 text-[1.05rem] font-light">
+                <Label className="ps-2 text-[1.05rem] font-normal">
                   {t("purchases.license_key_label")}
                 </Label>
                 <Button
@@ -376,14 +376,14 @@ const PurchasesPage: React.FC = () => {
                   size="sm"
                   onClick={handlePaste}
                   disabled={!!error?.isBlocker}
-                  className="bg-surface-raised/50 border border-border/60 rounded-full cursor-pointer h-8 w-8 p-0 shrink-0"
+                  className="bg-surface-raised/50 border-border/80 rounded-full cursor-pointer h-8 w-8 p-0 shrink-0"
                 >
                   <Clipboard className="h-4 w-4" />
                 </Button>
               </div>
               <Input
                 id="license-key"
-                className="py-6 px-6 w-full max-w-2xl text-[1.05rem] bg-surface-raised/50 border border-border/60 rounded-2xl"
+                className="py-6 px-6 w-full max-w-2xl text-[1.05rem] bg-surface-raised/50 rounded-2xl"
                 placeholder={t("purchases.license_key_placeholder")}
                 disabled={!!error?.isBlocker}
                 value={licenseKey}
@@ -400,15 +400,15 @@ const PurchasesPage: React.FC = () => {
           <>
             {userSettings?.credit_balance !== undefined && (
               <div className="flex items-center justify-center gap-2 text-lg mt-[0.5rem]">
-                <span className="text-muted-foreground font-light">
+                <span className="text-muted-foreground font-normal">
                   {t("usage.credit_balance", { balance: "" }).trim()}
                 </span>
-                <span className="text-accent-amber font-mono font-medium">
+                <span className="text-credit font-mono font-medium not-dark:text-[1.1875rem] not-dark:font-bold">
                   {userSettings.credit_balance.toFixed(2)}
                 </span>
                 <BadgeCent
                   strokeWidth={1.5}
-                  className="h-5 w-5 text-accent-amber"
+                  className="h-5 w-5 text-credit"
                 />
               </div>
             )}
@@ -449,8 +449,8 @@ const PurchasesPage: React.FC = () => {
             <div className="flex flex-col space-y-6">
               {purchaseRecords.length === 0 ? (
                 <div className="flex flex-col items-center space-y-10 text-center mt-12">
-                  <ReceiptCent className="h-12 w-12 text-accent-amber" />
-                  <p className="text-foreground/80 font-light">
+                  <ReceiptCent className="h-12 w-12 text-primary dark:text-accent-amber" />
+                  <p className="text-foreground/80 font-normal">
                     {t("purchases.no_records_found")}
                   </p>
                 </div>

@@ -53,7 +53,7 @@ const PlatformHandleInput: React.FC<PlatformHandleInputProps> = ({
           onPlatformChange={onPlatformChange}
         />
         <Input
-          className="h-12 w-full rounded-xl border-border bg-background/45 px-4 text-base shadow-none"
+          className="h-12 w-full rounded-xl px-4 text-base shadow-none"
           placeholder={getPlatformPlaceholder(selectedPlatform, disabled)}
           disabled={disabled}
           value={platformHandle}

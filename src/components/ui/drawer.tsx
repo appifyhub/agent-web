@@ -37,7 +37,7 @@ function DrawerOverlay({
     <DrawerPrimitive.Overlay
       data-slot="drawer-overlay"
       className={cn(
-        "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-black/50",
+        "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-scrim/50",
         className
       )}
       {...props}
@@ -68,7 +68,7 @@ function DrawerContent({
         {/* vaul's Handle owns the drag behavior and ships its own base styles,
             including a light background and `display:block`, so the theme color
             and the bottom-only visibility are re-asserted here */}
-        <DrawerPrimitive.Handle className="bg-muted! mx-auto mt-[1rem] hidden! h-2! w-[100px]! shrink-0 rounded-full group-data-[vaul-drawer-direction=bottom]/drawer-content:block!" />
+        <DrawerPrimitive.Handle className="bg-input! mx-auto mt-[1rem] hidden! h-2! w-[100px]! shrink-0 rounded-full group-data-[vaul-drawer-direction=bottom]/drawer-content:block!" />
         <div className="flex-1 overflow-y-auto" data-vaul-no-drag>
           {children}
         </div>

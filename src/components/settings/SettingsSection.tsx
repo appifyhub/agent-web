@@ -25,7 +25,7 @@ const SettingsSection: React.FC<SettingsSectionProps> = ({
         border; this header centers its title in a fixed height instead, so that
         variant padding is cancelled rather than fought with `py-0` alone */}
     {title && (
-      <CardHeader className="flex min-h-14 items-center border-b border-border/70 bg-[radial-gradient(20rem_6rem_at_0%_50%,oklch(0.42_0.11_285/30%),transparent_76%)] px-5 py-0 sm:px-7 [.border-b]:pb-0">
+      <CardHeader className="flex min-h-14 items-center border-b border-border/70 bg-[radial-gradient(var(--section-header-glow-width)_6rem_at_0%_50%,color-mix(in_oklab,var(--section-header-glow)_30%,transparent),transparent_76%)] px-5 py-0 sm:px-7 [.border-b]:pb-0">
         <CardTitle className="ps-1 font-mono text-[0.8rem] leading-5 font-semibold tracking-normal text-foreground uppercase">
           {title}
         </CardTitle>

@@ -26,7 +26,7 @@ const ChatContextBar: React.FC<ChatContextBarProps> = ({ chat }) => {
   };
 
   return (
-    <div className="flex min-w-0 items-center gap-3 rounded-xl border border-border/80 bg-surface-subtle/70 px-4 py-3">
+    <div className="flex min-w-0 items-center gap-3 rounded-xl border border-border/80 bg-card px-4 py-3 dark:bg-surface-subtle/70">
       <div className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-background/55 text-muted-foreground">
         <PlatformIcon
           platform={platform}

@@ -50,14 +50,14 @@ function NotFoundPage() {
 
   return (
     <main className="settings-pane-atmosphere flex min-h-dvh items-center justify-center px-[1rem] py-[3rem]">
-      <section className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-border/80 bg-surface-raised/78 shadow-[0_24px_90px_oklch(0.04_0.01_292/0.32)]">
+      <section className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-border/80 bg-surface-raised/78 shadow-[0_24px_90px_var(--shadow-deep)]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(32rem_18rem_at_50%_0%,oklch(0.42_0.12_285/24%),transparent_72%)]"
+          className="status-atmosphere pointer-events-none absolute inset-0"
         />
         <div className="relative flex flex-col items-center px-[1.5rem] py-[3rem] text-center sm:px-[3rem] sm:py-[4rem]">
           <img src={logoVector} alt="" className="size-16" />
-          <p className="mt-[1.5rem] font-mono text-sm font-semibold tracking-[0.18em] text-blue-300">
+          <p className="mt-[1.5rem] font-mono text-sm font-semibold tracking-[0.18em] text-info">
             404
           </p>
           <h1 className="mt-[0.75rem] text-[clamp(1.875rem,7vw,3rem)] font-semibold leading-[1.05] tracking-[-0.045em] text-foreground">

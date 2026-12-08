@@ -62,7 +62,7 @@ const SettingToggle: React.FC<SettingToggleProps> = ({
                     <Button
                       type="button"
                       variant="link"
-                      className="inline h-auto cursor-pointer p-0 align-baseline text-sm text-blue-300/75 underline decoration-blue-300/45 underline-offset-3 hover:text-blue-200"
+                      className="inline h-auto cursor-pointer p-0 align-baseline text-sm text-info underline decoration-info/70 underline-offset-3 hover:text-info-strong"
                       disabled={disabled}
                       onClick={onProfileLinkClick}
                     >
@@ -79,7 +79,7 @@ const SettingToggle: React.FC<SettingToggleProps> = ({
             onCheckedChange={onChange}
             disabled={disabled}
             className={cn(
-              "mt-0.5 shrink-0 cursor-pointer data-[state=checked]:bg-primary data-[state=unchecked]:bg-foreground/20",
+              "mt-0.5 shrink-0 cursor-pointer",
               disabled && "cursor-not-allowed",
               switchClassName,
             )}

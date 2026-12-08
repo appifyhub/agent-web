@@ -22,10 +22,10 @@ const PlatformIcon: React.FC<PlatformIconProps> = ({
     className,
     tone === "brand" &&
       (platform === Platform.TELEGRAM
-        ? "text-[#29ABE2]"
+        ? "text-[#1591bf] dark:text-[#29ABE2]"
         : platform === Platform.WHATSAPP
-          ? "text-[#40D876]"
-          : "text-foreground-muted"),
+          ? "text-[#249d55] dark:text-[#40D876]"
+          : "text-muted-foreground"),
   );
 
   const getPlatformInfo = (platform: Platform) => {

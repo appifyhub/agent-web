@@ -28,13 +28,13 @@ const ChatListItem: React.FC<ChatListItemProps> = ({
   return (
     <Button
       variant="navigation"
+      data-active={isSelected}
+      aria-current={isSelected ? "page" : undefined}
       disabled={isSelected}
       onClick={() => onSelect(chat.chat_config.chat_id)}
       className={cn(
         "h-10 w-full justify-start gap-3 rounded-lg px-6 text-sm font-normal",
-        isSelected
-          ? "cursor-default border-sidebar-border bg-sidebar-accent text-sidebar-primary opacity-100"
-          : "cursor-pointer",
+        isSelected ? "cursor-default" : "cursor-pointer",
         className,
       )}
     >
@@ -50,11 +50,11 @@ const ChatListItem: React.FC<ChatListItemProps> = ({
       </span>
       <div className="flex items-center justify-center w-6 h-6">
         {chat.chat_config.is_private ? (
-          <UserLock className="h-5 w-5 text-foreground-muted opacity-60" />
+          <UserLock className="h-5 w-5 text-muted-foreground" />
         ) : chat.chat_config.is_own ? (
-          <ShieldCheck className="h-6 w-6 text-accent-amber opacity-60" />
+          <ShieldCheck className="h-6 w-6 text-muted-foreground dark:text-accent-amber" />
         ) : (
-          <Users className="h-6 w-6 text-foreground-muted opacity-60" />
+          <Users className="h-6 w-6 text-muted-foreground" />
         )}
       </div>
     </Button>

@@ -12,6 +12,7 @@ import XAILogo from "@/assets/svg/x-ai-logo-white.svg";
 import InternalLogo from "@/assets/logo-monochrome-vector.svg";
 import PlatformIcon from "@/components/PlatformIcon";
 import { Platform } from "@/lib/platform";
+import { cn } from "@/lib/utils";
 
 interface ProviderIconProps {
   providerId: string;
@@ -54,11 +55,9 @@ const ProviderIcon: React.FC<ProviderIconProps> = ({
   const logoPath = getAIProviderLogo(providerId);
   if (logoPath) {
     return (
-      <img
-        src={logoPath}
-        alt={alt}
-        className={className}
-      />
+      <span className={cn("inline-flex items-center justify-center", className)}>
+        <img src={logoPath} alt={alt} className="size-full object-contain invert dark:invert-0" />
+      </span>
     );
   }
 

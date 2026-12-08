@@ -97,7 +97,7 @@ const SettingTextarea: React.FC<SettingTextareaProps> = ({
                 <Button
                   variant="utility"
                   size="icon"
-                  className="h-8 w-8 shrink-0 cursor-pointer rounded-full"
+                  className="h-8 w-8 shrink-0 cursor-pointer rounded-full not-dark:bg-card"
                   onClick={handleClear}
                   disabled={disabled || !value}
                 >
@@ -123,7 +123,7 @@ const SettingTextarea: React.FC<SettingTextareaProps> = ({
         id={id}
         ref={textareaRef}
         className={cn(
-          "w-full resize-none rounded-xl border-border bg-background/45 px-4 py-3 text-base leading-6 shadow-none",
+          "w-full resize-none rounded-xl px-4 py-3 text-base leading-6 shadow-none",
           disabled ? "cursor-not-allowed" : "",
           textareaClassName
         )}

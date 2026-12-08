@@ -112,7 +112,7 @@ const ToolTypeRow: React.FC<ToolTypeRowProps> = ({
       <div className="flex flex-col items-stretch gap-3 @min-[30rem]:gap-2">
         <div className="flex flex-col items-stretch gap-3 @min-[30rem]:flex-row @min-[30rem]:items-center @min-[30rem]:gap-4">
           {ToolIcon && (
-            <span className="mx-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-background/70 text-brand-coral-light @min-[30rem]:mx-0 @min-[30rem]:h-8 @min-[30rem]:w-8">
+            <span className="mx-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-background/70 text-primary @min-[30rem]:mx-0 @min-[30rem]:h-8 @min-[30rem]:w-8">
               <ToolIcon
                 className="h-5 w-5 @min-[30rem]:h-4 @min-[30rem]:w-4"
                 strokeWidth={2.5}
@@ -445,7 +445,6 @@ const AdvancedToolsPanel: React.FC<AdvancedToolsPanelProps> = ({
         {categoryGroups.map((categoryGroup) => {
           const CategoryIcon = categoryGroup.icon;
           const isCurrentlyOpen = openSection === categoryGroup.category;
-          const shouldReduceOpacity = openSection && !isCurrentlyOpen;
           const categoryChanged = isCategoryChanged(categoryGroup.category);
 
           return (
@@ -455,9 +454,8 @@ const AdvancedToolsPanel: React.FC<AdvancedToolsPanelProps> = ({
               className={cn(
                 // the accordion base drops the bottom border on the last item for
                 // divided lists; these are discrete cards, so each keeps all four
-                "overflow-hidden rounded-2xl border border-border bg-surface-subtle/70 shadow-[0_14px_42px_oklch(0.05_0.01_292/0.12)] last:border-b",
-                isCurrentlyOpen && "border-primary/40 bg-secondary/48",
-                shouldReduceOpacity && "opacity-55",
+                "overflow-hidden rounded-2xl border border-border bg-surface-subtle/70 shadow-[0_14px_42px_var(--shadow-soft)] last:border-b",
+                isCurrentlyOpen && "border-primary bg-secondary/48",
               )}
             >
               <AccordionTrigger
@@ -470,7 +468,7 @@ const AdvancedToolsPanel: React.FC<AdvancedToolsPanelProps> = ({
                 <div className="flex min-w-0 items-center gap-4">
                   <span
                     className={cn(
-                      "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/35 bg-background/70 text-brand-coral-light",
+                      "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/35 bg-background/70 text-primary",
                       isCurrentlyOpen && "border-primary/60 bg-background/85",
                     )}
                   >

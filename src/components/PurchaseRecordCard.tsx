@@ -50,7 +50,7 @@ const PurchaseRecordCard: React.FC<PurchaseRecordCardProps> = ({
     <div
       className={cn(
         "flex flex-col px-5 py-3 bg-surface-subtle/50 border border-border/50 cursor-pointer w-full transition-[padding,gap,background] duration-300",
-        isExpanded ? "py-8 gap-4 bg-[radial-gradient(20rem_8rem_at_0%_0%,oklch(0.42_0.11_285/15%),transparent_76%)]" : "gap-0",
+        isExpanded ? "py-8 gap-4 record-atmosphere" : "gap-0",
         roundedClasses,
         borderClasses
       )}
@@ -83,8 +83,8 @@ const PurchaseRecordCard: React.FC<PurchaseRecordCardProps> = ({
             className={cn(
               "text-md font-medium",
               record.refunded
-                ? "text-red-400 line-through"
-                : "text-accent-amber"
+                ? "text-destructive line-through"
+                : "text-primary dark:text-accent-amber"
             )}
           >
             {formatCurrency(record.price)}
@@ -101,7 +101,7 @@ const PurchaseRecordCard: React.FC<PurchaseRecordCardProps> = ({
       {/* Expanded view */}
       <div
         className={cn(
-          "grid transition-[grid-template-rows,opacity] duration-300",
+          "record-details grid transition-[grid-template-rows,opacity] duration-300",
           isExpanded ? "opacity-100" : "opacity-0"
         )}
         style={{ gridTemplateRows: isExpanded ? "1fr" : "0fr" }}
@@ -121,8 +121,8 @@ const PurchaseRecordCard: React.FC<PurchaseRecordCardProps> = ({
               )}
             </div>
             <div className="flex flex-col gap-y-3 gap-x-3 md:grid md:grid-cols-2">
-              <div className="border border-border/50 rounded-md p-[1rem] space-y-2 bg-[oklch(0.22_0.02_292)]">
-                <h4 className="text-sm font-medium text-blue-300/80 uppercase truncate">
+              <div className="border border-border/50 rounded-md p-[1rem] space-y-2 bg-surface-detail">
+                <h4 className="text-sm font-medium text-info uppercase truncate">
                   {t("purchases.record.product_details")}
                 </h4>
                 <div className="flex flex-col space-y-1 text-sm">
@@ -146,7 +146,7 @@ const PurchaseRecordCard: React.FC<PurchaseRecordCardProps> = ({
                           ? t("purchases.record.preorder_label")
                           : t("purchases.record.price")}
                     </span>
-                    <span className={cn("shrink-0", record.refunded && "line-through text-red-400")}>
+                    <span className={cn("shrink-0", record.refunded && "line-through text-destructive")}>
                       {formatCurrency(record.price)}
                     </span>
                   </div>
@@ -159,8 +159,8 @@ const PurchaseRecordCard: React.FC<PurchaseRecordCardProps> = ({
                 </div>
               </div>
 
-              <div className="border border-border/50 rounded-md p-[1rem] space-y-2 bg-[oklch(0.22_0.02_292)]">
-                <h4 className="text-sm font-medium text-blue-300/80 uppercase truncate">
+              <div className="border border-border/50 rounded-md p-[1rem] space-y-2 bg-surface-detail">
+                <h4 className="text-sm font-medium text-info uppercase truncate">
                   {t("purchases.record.purchase_info")}
                 </h4>
                 <div className="flex flex-col space-y-1 text-sm">
@@ -207,7 +207,7 @@ const PurchaseRecordCard: React.FC<PurchaseRecordCardProps> = ({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="w-full text-white bg-[oklch(0.3_0.08_290)]/80 border border-purple-400/20 cursor-pointer"
+                  className="guide-action w-full cursor-pointer bg-surface-action/80"
                   onClick={(e) => {
                     e.stopPropagation();
                     const url = new URL(record.product_permalink);

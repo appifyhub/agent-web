@@ -77,7 +77,7 @@ const SettingInput: React.FC<SettingInputProps> = ({
               <Button
                 variant="utility"
                 size="icon"
-                className="h-8 w-8 shrink-0 cursor-pointer rounded-full"
+                className="h-8 w-8 shrink-0 cursor-pointer rounded-full not-dark:bg-card"
                 onClick={handleClear}
                 disabled={disabled || !value}
               >
@@ -91,7 +91,7 @@ const SettingInput: React.FC<SettingInputProps> = ({
       <Input
         id={id}
         className={cn(
-          "h-12 w-full rounded-xl border-border bg-background/45 px-4 text-base shadow-none",
+          "h-12 w-full rounded-xl px-4 text-base shadow-none",
           disabled ? "cursor-not-allowed" : "",
           inputClassName
         )}

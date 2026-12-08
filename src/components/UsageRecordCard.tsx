@@ -95,11 +95,11 @@ const UsageRecordCard: React.FC<UsageRecordCardProps> = ({
     return (
       <span className="flex items-center gap-1.5">
         {isSponsoredByMeForOthers && (
-          <Gift className="h-3.5 w-3.5 text-blue-300 mb-0.5" />
+          <Gift className="h-3.5 w-3.5 text-info mb-0.5" />
         )}
         {displayName}
         {isSponsoredByOthersForMe && (
-          <Gift className="h-3.5 w-3.5 text-blue-300 mb-0.5" />
+          <Gift className="h-3.5 w-3.5 text-info mb-0.5" />
         )}
       </span>
     );
@@ -178,7 +178,7 @@ const UsageRecordCard: React.FC<UsageRecordCardProps> = ({
     <div
       className={cn(
         "flex flex-col px-5 py-3 bg-surface-subtle/50 border cursor-pointer w-full transition-[padding,gap,background] duration-300",
-        isExpanded ? "py-8 gap-4 bg-[radial-gradient(20rem_8rem_at_0%_0%,oklch(0.42_0.11_285/15%),transparent_76%)]" : "gap-0",
+        isExpanded ? "py-8 gap-4 record-atmosphere" : "gap-0",
         roundedClasses,
         borderClasses
       )}
@@ -209,7 +209,7 @@ const UsageRecordCard: React.FC<UsageRecordCardProps> = ({
               </span>
               <span className="text-sm text-muted-foreground truncate flex items-center gap-1">
                 {isTransferSent ? (
-                  <SquareArrowRightExit className="h-3.5 w-3.5 text-red-400 shrink-0" />
+                  <SquareArrowRightExit className="h-3.5 w-3.5 text-destructive shrink-0" />
                 ) : (
                   <SquareArrowRightEnter className="h-3.5 w-3.5 text-success shrink-0 -scale-x-100" />
                 )}
@@ -253,27 +253,25 @@ const UsageRecordCard: React.FC<UsageRecordCardProps> = ({
                 </span>
               </>
             ) : isSponsoredByOthersForMe ? (
-              <Gift className="h-4 w-4 text-blue-300" />
+              <Gift className="h-4 w-4 text-info" />
             ) : record.is_failed ? (
               <>
-                <XCircle className="h-4 w-4 text-red-400" />
-                <span className="text-base font-medium font-mono text-red-400 line-through">
+                <XCircle className="h-4 w-4 text-destructive" />
+                <span className="text-base font-medium font-mono text-destructive line-through">
                   {formatCredits(record.total_cost_credits)}
                 </span>
               </>
             ) : (
               <>
                 {record.uses_credits ? (
-                  <BadgeCent className="h-4 w-4 text-accent-amber" />
+                  <BadgeCent className="h-4 w-4 text-primary dark:text-accent-amber" />
                 ) : (
-                  <Key className="h-4 w-4 text-accent-amber" />
+                  <Key className="h-4 w-4 text-primary dark:text-accent-amber" />
                 )}
                 <span
                   className={cn(
-                    "text-base font-medium font-mono",
-                    !record.uses_credits
-                      ? "text-accent-amber line-through"
-                      : "text-accent-amber"
+                    "text-base font-medium font-mono text-primary dark:text-accent-amber",
+                    !record.uses_credits && "line-through",
                   )}
                 >
                   {formatCredits(record.total_cost_credits)}
@@ -282,9 +280,9 @@ const UsageRecordCard: React.FC<UsageRecordCardProps> = ({
             )}
           </div>
           {!isDelivery && (
-            <div className="hidden md:flex items-center space-x-1 min-w-[4.5rem] justify-end">
-              <Clock className="h-4 w-4 text-blue-300" />
-              <span className="text-base font-mono text-blue-300">
+            <div className="hidden md:flex items-center space-x-1 min-w-[4.5rem] justify-end text-[#2466ad] dark:text-info">
+              <Clock className="h-4 w-4" />
+              <span className="text-base font-mono">
                 {formatRuntime(record.runtime_seconds)}
               </span>
             </div>
@@ -301,7 +299,7 @@ const UsageRecordCard: React.FC<UsageRecordCardProps> = ({
       {/* Expanded view */}
       <div
         className={cn(
-          "grid transition-[grid-template-rows,opacity] duration-300",
+          "record-details grid transition-[grid-template-rows,opacity] duration-300",
           isExpanded ? "opacity-100" : "opacity-0"
         )}
         style={{ gridTemplateRows: isExpanded ? "1fr" : "0fr" }}
@@ -310,8 +308,8 @@ const UsageRecordCard: React.FC<UsageRecordCardProps> = ({
           <div className={`flex flex-col gap-y-3 gap-x-3 mt-[0.5rem] md:grid ${gridColsClass}`}>
             {/* Cost Breakdown */}
             {hasCostBreakdown && (
-              <div className="border border-border/50 rounded-md p-[1rem] space-y-2 bg-[oklch(0.22_0.02_292)]">
-                <h4 className="text-sm font-medium text-blue-300/80 uppercase truncate">
+              <div className="border border-border/50 rounded-md p-[1rem] space-y-2 bg-surface-detail">
+                <h4 className="text-sm font-medium text-info uppercase truncate">
                   {t("usage.cost_breakdown.title")}
                 </h4>
                 <div className="flex flex-col gap-y-1 text-sm">
@@ -362,19 +360,19 @@ const UsageRecordCard: React.FC<UsageRecordCardProps> = ({
                       <span className={cn(
                         "font-mono",
                         !record.uses_credits && "line-through",
-                        isSponsoredByOthersForMe ? "text-blue-300" : "text-accent-amber"
+                        isSponsoredByOthersForMe ? "text-info" : "text-primary dark:text-accent-amber"
                       )}>
                         {formatCredits(record.total_cost_credits)}
                       </span>
                       {record.uses_credits ? (
                         <BadgeCent className={cn(
                           "h-3.5 w-3.5",
-                          isSponsoredByOthersForMe ? "text-blue-300" : "text-accent-amber"
+                          isSponsoredByOthersForMe ? "text-info" : "text-primary dark:text-accent-amber"
                         )} />
                       ) : (
                         <Key className={cn(
                           "h-3.5 w-3.5",
-                          isSponsoredByOthersForMe ? "text-blue-300" : "text-accent-amber"
+                          isSponsoredByOthersForMe ? "text-info" : "text-primary dark:text-accent-amber"
                         )} />
                       )}
                     </span>
@@ -385,8 +383,8 @@ const UsageRecordCard: React.FC<UsageRecordCardProps> = ({
 
             {/* Token Stats */}
             {hasTokenStats && (
-              <div className="border border-border/50 rounded-md p-[1rem] space-y-2 bg-[oklch(0.22_0.02_292)]">
-                <h4 className="text-sm font-medium text-blue-300/80 uppercase truncate">
+              <div className="border border-border/50 rounded-md p-[1rem] space-y-2 bg-surface-detail">
+                <h4 className="text-sm font-medium text-info uppercase truncate">
                   {t("usage.token_stats.title")}
                 </h4>
                 <div className="flex flex-col space-y-1 text-sm">
@@ -425,8 +423,8 @@ const UsageRecordCard: React.FC<UsageRecordCardProps> = ({
             )}
 
             {/* Context & IDs */}
-            <div className="border border-border/50 rounded-md p-[1rem] space-y-2 bg-[oklch(0.22_0.02_292)]">
-              <h4 className="text-sm font-medium text-blue-300/80 uppercase truncate">
+            <div className="border border-border/50 rounded-md p-[1rem] space-y-2 bg-surface-detail">
+              <h4 className="text-sm font-medium text-info uppercase truncate">
                 {t("usage.context_ids.title")}
               </h4>
               <div className="flex flex-col space-y-1 text-sm">
@@ -461,7 +459,7 @@ const UsageRecordCard: React.FC<UsageRecordCardProps> = ({
                         ? "text-destructive"
                         : isDeliveryPending
                           ? "text-accent-amber"
-                          : "text-success",
+                          : "text-[#247844] dark:text-success",
                     )}
                   >
                     {record.is_failed
