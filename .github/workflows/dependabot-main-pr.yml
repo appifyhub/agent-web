@@ -43,7 +43,11 @@ jobs:
           npm install --package-lock-only --ignore-scripts
       - name: Commit and push lockfile if changed
         run: |
-          git add package-lock.json bun.lock bun.lockb 2>/dev/null || true
+          for file in package-lock.json bun.lock bun.lockb; do
+            if [ -f "$file" ]; then
+              git add "$file"
+            fi
+          done
           if ! git diff --cached --quiet; then
             git config user.name "the-agent-abot"
             git config user.email "the-agent-abot@users.noreply.github.com"
