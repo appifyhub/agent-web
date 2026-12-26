@@ -537,8 +537,8 @@
     "not_chat_admin": "User is not an admin in this chat",
     "not_target_user": "Target user does not match the current user",
     "not_developer": "Current user is not a developer",
-    "no_private_chat": "User has no private chat with the Agent",
-    "bot_cannot_set_alerts": "The Agent cannot set price alerts",
+    "no_private_chat": "User has no private chat with the agent",
+    "bot_cannot_set_alerts": "The agent cannot set price alerts",
     "unauthorized_seller": "Unauthorized seller",
     "empty_token": "Empty token",
     "no_user_id_in_token": "No user ID present in token",
@@ -656,7 +656,7 @@
         "title": "Work beyond text",
         "summary": "Use search, media, generation, monitoring, and group tools from chat.",
         "example": "Watch this topic, alert me when it changes, and summarize the source.",
-        "guide": "Send text, images, voice messages, or documents and describe the outcome. The Agent can search, analyze, transcribe, create or edit media, and monitor supported topics when the required capability is configured.",
+        "guide": "Send text, images, voice messages, or documents and describe the outcome. The agent can search, analyze, transcribe, create or edit media, and monitor supported topics when the required capability is configured.",
         "note": "Availability depends on the chat platform, selected tool, provider access, and deployment. If a capability is unavailable, check Intelligence and Access first."
       },
       "costs": {
@@ -668,14 +668,14 @@
       },
       "sponsorships": {
         "title": "Sponsor another person",
-        "summary": "Fund someone else's Agent use without sharing accounts or private data.",
+        "summary": "Fund someone else's agent use without sharing accounts or private data.",
         "example": "Give a family member access without sharing my provider keys.",
-        "guide": "A sponsor can fund another profile by platform handle without sharing accounts, keys, settings, or chats. The sponsor needs credits or at least one provider key. New recipients accept by starting the Agent.",
+        "guide": "A sponsor can fund another profile by platform handle without sharing accounts, keys, settings, or chats. The sponsor needs credits or at least one provider key. New recipients accept by starting the agent.",
         "note": "Self-sponsoring, sponsorship chains, and recipients with provider keys or an existing sponsor are not eligible. A pending sponsorship expires after 30 days and can be revoked."
       },
       "profiles": {
         "title": "Connect Telegram and WhatsApp",
-        "summary": "Merge two cross-platform profiles into one Agent identity.",
+        "summary": "Merge two cross-platform profiles into one agent identity.",
         "example": "Use one account and balance across Telegram and WhatsApp.",
         "guide": "Open My key on one profile, then enter that key from the other platform's profile. Telegram and WhatsApp profiles can merge across platforms; credits, messages, alerts, and sponsorship relationships are combined.",
         "note": "The merge is consequential: the older profile wins conflicting settings, the other account is removed, and the connection key rotates. Review both profiles before continuing."

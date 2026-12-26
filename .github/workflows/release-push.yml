@@ -30,9 +30,9 @@ jobs:
 
       - name: Build
         env:
-          VITE_APP_BASE_URL: ${{ vars.VITE_APP_BASE_URL }}
-          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
-          VITE_LANDING_PAGE_URL: ${{ vars.VITE_LANDING_PAGE_URL }}
+          VITE_APP_BASE_URL: ${{ secrets.ABOT_WEB_APP_URL }}
+          VITE_API_BASE_URL: ${{ secrets.ABOT_API_URL }}
+          VITE_LANDING_PAGE_URL: ${{ secrets.ABOT_LANDING_URL }}
           VITE_APP_NAME: ${{ vars.VITE_APP_NAME }}
           VITE_APP_NAME_SHORT: ${{ vars.VITE_APP_NAME_SHORT }}
           VITE_APP_CLI_NAME: ${{ vars.VITE_APP_CLI_NAME }}

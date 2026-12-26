@@ -3,15 +3,15 @@
 ![Issues](https://img.shields.io/github/issues-closed/appifyhub/agent-web?logo=github&logoColor=white&label=Issues&color=blue)
 ![PRs](https://img.shields.io/github/issues-pr-closed/appifyhub/agent-web?logo=github&logoColor=white&label=PRs&color=blue)
 
-# The Agent's Web App
+# Abot's Web App
 
-A modern, open-source frontend for [The Agent](https://github.com/appifyhub/agent-backend) – your open intelligent virtual assistant. Built for speed, accessibility, and a beautiful user experience.
+A companion frontend for [Abot](https://github.com/appifyhub/agent-backend) – your open intelligent virtual assistant. Built for speed, accessibility, and a beautiful user experience.
 
 ## About the project
 
-The Agent's Web App is the official frontend for interacting with The Agent, providing a fast, responsive, and visually appealing interface (or at least, trying to). It is designed with a focus on:
+Abot's Web App is the official frontend for interacting with Abot, providing a fast, responsive, and visually appealing interface (or at least, trying to). It is designed with a focus on:
 
-- Modern, clean aesthetics (with dark, accented gradients)
+- Modern, clean aesthetics (with light and dark themes, and accented gradients)
 - Accessibility and responsiveness
 - Clear, readable text and intuitive controls
 - Multi-language support, so you can use it in your language

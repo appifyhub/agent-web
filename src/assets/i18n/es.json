@@ -537,8 +537,8 @@
     "not_chat_admin": "El usuario no es administrador en este chat",
     "not_target_user": "El usuario objetivo no coincide con el usuario actual",
     "not_developer": "El usuario actual no es desarrollador",
-    "no_private_chat": "El usuario no tiene ningún chat privado con el Agente",
-    "bot_cannot_set_alerts": "El Agente no puede configurar alertas de precios",
+    "no_private_chat": "El usuario no tiene ningún chat privado con el agente",
+    "bot_cannot_set_alerts": "El agente no puede configurar alertas de precios",
     "unauthorized_seller": "Vendedor no autorizado",
     "empty_token": "Token vacío",
     "no_user_id_in_token": "No hay ID de usuario presente en el token",
@@ -656,7 +656,7 @@
         "title": "Trabajar más allá del texto",
         "summary": "Usa búsquedas, contenido multimedia, generación, supervisión y herramientas de grupo desde el chat.",
         "example": "Supervisa este tema, avísame cuando cambie y resume la fuente.",
-        "guide": "Envía texto, imágenes, mensajes de voz o documentos y describe el resultado. El Agente puede buscar, analizar, transcribir, crear o editar contenido multimedia y supervisar temas compatibles cuando la capacidad necesaria esté configurada.",
+        "guide": "Envía texto, imágenes, mensajes de voz o documentos y describe el resultado. El agente puede buscar, analizar, transcribir, crear o editar contenido multimedia y supervisar temas compatibles cuando la capacidad necesaria esté configurada.",
         "note": "La disponibilidad depende de la plataforma de chat, la herramienta seleccionada, el acceso al proveedor y la implementación. Si una capacidad no está disponible, comprueba primero Inteligencia y Acceso."
       },
       "costs": {
@@ -668,14 +668,14 @@
       },
       "sponsorships": {
         "title": "Patrocinar a otra persona",
-        "summary": "Financia el uso del Agente de otra persona sin compartir cuentas ni datos privados.",
+        "summary": "Financia el uso del agente de otra persona sin compartir cuentas ni datos privados.",
         "example": "Dar acceso a un familiar sin compartir mis claves de proveedor.",
-        "guide": "Un patrocinador puede financiar otro perfil mediante su identificador de plataforma sin compartir cuentas, claves, configuraciones ni chats. El patrocinador necesita créditos o al menos una clave de proveedor. Los nuevos destinatarios aceptan iniciando el Agente.",
+        "guide": "Un patrocinador puede financiar otro perfil mediante su identificador de plataforma sin compartir cuentas, claves, configuraciones ni chats. El patrocinador necesita créditos o al menos una clave de proveedor. Los nuevos destinatarios aceptan iniciando el agente.",
         "note": "No se admite el autopatrocinio, las cadenas de patrocinio ni destinatarios que tengan claves de proveedor o un patrocinador existente. Un patrocinio pendiente caduca a los 30 días y puede revocarse."
       },
       "profiles": {
         "title": "Conectar Telegram y WhatsApp",
-        "summary": "Fusiona dos perfiles multiplataforma en una sola identidad del Agente.",
+        "summary": "Fusiona dos perfiles multiplataforma en una sola identidad del agente.",
         "example": "Usar una sola cuenta y saldo en Telegram y WhatsApp.",
         "guide": "Abre Mi clave en un perfil e introduce esa clave desde el perfil de la otra plataforma. Los perfiles de Telegram y WhatsApp pueden fusionarse entre plataformas; se combinan los créditos, mensajes, alertas y relaciones de patrocinio.",
         "note": "La fusión tiene consecuencias importantes: el perfil más antiguo prevalece en los ajustes en conflicto, la otra cuenta se elimina y la clave de conexión se renueva. Revisa ambos perfiles antes de continuar."

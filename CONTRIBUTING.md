@@ -4,7 +4,7 @@
 
 #### Thank you! 💚
 
-First off, thank you for considering contributing to this project. It's people like you that make The Agent's Web App such a great tool.
+First off, thank you for considering contributing to this project. It's people like you that make Abot's Web App such a great tool.
 
 Now let's get down to business.
 
@@ -18,7 +18,7 @@ Without this guide, we're all just making assumptions – the authors of this to
 
 ### What <u>does</u> this tool need?
 
-The Agent's Web App is an open source project for a reason, and we love to receive contributions from our community — you!
+Abot's Web App is an open source project for a reason, and we love to receive contributions from our community — you!
 
 There are many ways to contribute, from writing tutorials or blog posts, improving the documentation, submitting bug reports / bug fixes / feature requests, or even writing new code which can be incorporated back into the project.
 
@@ -53,7 +53,7 @@ Please, **do not** open new pull requests at random without creating an issue fi
 
 ### Your First Contribution
 
-Not sure where to begin contributing to The Agent's Web App?
+Not sure where to begin contributing to Abot's Web App?
 
 You can start by looking through the [list of open issues](https://github.com/appifyhub/agent-web/issues).
 We will try to categorize the issues using labels/tags, so you'll be able to use labels/tags to filter.
@@ -78,7 +78,7 @@ Well… look, we get it. Software evolves and 💩 happens over time.
 Tech stacks change, popular libraries lose their appeal, and best practices change.
 Despite the best efforts of maintainers, legacy code and technical debt often accumulate – not by choice, but by necessity.
 
-In the case of The Agent's Web App, the project has traversed several phases:
+In the case of Abot's Web App, the project has traversed several phases:
 
 1. Initially, the project had no user interface and was backend/service-only
 1. Later, a simple UI was introduced using pure JavaScript
