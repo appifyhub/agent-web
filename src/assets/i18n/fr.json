@@ -537,8 +537,8 @@
     "not_chat_admin": "L'utilisateur n'est pas administrateur dans cette discussion",
     "not_target_user": "L'utilisateur cible ne correspond pas à l'utilisateur actuel",
     "not_developer": "L'utilisateur actuel n'est pas un développeur",
-    "no_private_chat": "L’utilisateur n’a aucun chat privé avec l’Agent",
-    "bot_cannot_set_alerts": "L’Agent ne peut pas définir d’alertes de prix",
+    "no_private_chat": "L’utilisateur n’a aucun chat privé avec l’agent",
+    "bot_cannot_set_alerts": "L’agent ne peut pas définir d’alertes de prix",
     "unauthorized_seller": "Vendeur non autorisé",
     "empty_token": "Jeton vide",
     "no_user_id_in_token": "Aucun ID utilisateur présent dans le jeton",
@@ -656,7 +656,7 @@
         "title": "Aller au-delà du texte",
         "summary": "Utilisez la recherche, les médias, la génération, la surveillance et les outils de groupe depuis le chat.",
         "example": "Surveille ce sujet, avertis-moi en cas de changement et résume la source.",
-        "guide": "Envoyez du texte, des images, des messages vocaux ou des documents, puis décrivez le résultat attendu. L’Agent peut rechercher, analyser, transcrire, créer ou modifier des médias et surveiller les sujets pris en charge lorsque la capacité requise est configurée.",
+        "guide": "Envoyez du texte, des images, des messages vocaux ou des documents, puis décrivez le résultat attendu. L’agent peut rechercher, analyser, transcrire, créer ou modifier des médias et surveiller les sujets pris en charge lorsque la capacité requise est configurée.",
         "note": "La disponibilité dépend de la plateforme de chat, de l’outil sélectionné, de l’accès au fournisseur et du déploiement. Si une capacité n’est pas disponible, vérifiez d’abord Intelligence et Accès."
       },
       "costs": {
@@ -668,14 +668,14 @@
       },
       "sponsorships": {
         "title": "Sponsoriser une autre personne",
-        "summary": "Financez l’utilisation de l’Agent par une autre personne sans partager de comptes ni de données privées.",
+        "summary": "Financez l’utilisation de l’agent par une autre personne sans partager de comptes ni de données privées.",
         "example": "Donner accès à un proche sans partager mes clés fournisseur.",
-        "guide": "Un sponsor peut financer un autre profil à l’aide de son identifiant sur la plateforme sans partager de comptes, de clés, de paramètres ni de chats. Le sponsor a besoin de crédits ou d’au moins une clé de fournisseur. Les nouveaux bénéficiaires acceptent en démarrant l’Agent.",
+        "guide": "Un sponsor peut financer un autre profil à l’aide de son identifiant sur la plateforme sans partager de comptes, de clés, de paramètres ni de chats. Le sponsor a besoin de crédits ou d’au moins une clé de fournisseur. Les nouveaux bénéficiaires acceptent en démarrant l’agent.",
         "note": "L’autosponsoring, les chaînes de sponsoring et les bénéficiaires qui possèdent des clés fournisseur ou ont déjà un sponsor ne sont pas admissibles. Un sponsoring en attente expire après 30 jours et peut être révoqué."
       },
       "profiles": {
         "title": "Connecter Telegram et WhatsApp",
-        "summary": "Fusionnez deux profils multiplateformes en une seule identité d’Agent.",
+        "summary": "Fusionnez deux profils multiplateformes en une seule identité d’agent.",
         "example": "Utiliser un seul compte et un seul solde sur Telegram et WhatsApp.",
         "guide": "Ouvrez Ma clé dans un profil, puis saisissez cette clé depuis le profil de l’autre plateforme. Les profils Telegram et WhatsApp peuvent être fusionnés entre plateformes ; les crédits, messages, alertes et relations de sponsoring sont regroupés.",
         "note": "La fusion a des conséquences importantes : le profil le plus ancien prévaut en cas de conflit de paramètres, l’autre compte est supprimé et la clé de connexion est renouvelée. Vérifiez les deux profils avant de continuer."

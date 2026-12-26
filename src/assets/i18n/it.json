@@ -537,8 +537,8 @@
     "not_chat_admin": "L'utente non è un amministratore in questa chat",
     "not_target_user": "L'utente di destinazione non corrisponde all'utente corrente",
     "not_developer": "L'utente corrente non è uno sviluppatore",
-    "no_private_chat": "L’utente non ha chat private con l’Agente",
-    "bot_cannot_set_alerts": "L’Agente non può impostare avvisi di prezzo",
+    "no_private_chat": "L’utente non ha chat private con l’agente",
+    "bot_cannot_set_alerts": "L’agente non può impostare avvisi di prezzo",
     "unauthorized_seller": "Venditore non autorizzato",
     "empty_token": "Token vuoto",
     "no_user_id_in_token": "Nessun ID utente presente nel token",
@@ -656,7 +656,7 @@
         "title": "Vai oltre il testo",
         "summary": "Usa ricerca, contenuti multimediali, generazione, monitoraggio e strumenti di gruppo dalla chat.",
         "example": "Monitora questo argomento, avvisami quando cambia e riassumi la fonte.",
-        "guide": "Invia testo, immagini, messaggi vocali o documenti e descrivi il risultato desiderato. Quando la capacità richiesta è configurata, l’Agente può cercare, analizzare, trascrivere, creare o modificare contenuti multimediali e monitorare gli argomenti supportati.",
+        "guide": "Invia testo, immagini, messaggi vocali o documenti e descrivi il risultato desiderato. Quando la capacità richiesta è configurata, l’agente può cercare, analizzare, trascrivere, creare o modificare contenuti multimediali e monitorare gli argomenti supportati.",
         "note": "La disponibilità dipende dalla piattaforma di chat, dallo strumento selezionato, dall’accesso al fornitore e dalla distribuzione. Se una capacità non è disponibile, controlla prima Intelligenza e Accesso."
       },
       "costs": {
@@ -668,14 +668,14 @@
       },
       "sponsorships": {
         "title": "Sponsorizza un’altra persona",
-        "summary": "Finanzia l’uso dell’Agente di un’altra persona senza condividere account o dati privati.",
+        "summary": "Finanzia l’uso dell’agente di un’altra persona senza condividere account o dati privati.",
         "example": "Dai accesso a un familiare senza condividere le mie chiavi fornitore.",
-        "guide": "Uno sponsor può finanziare un altro profilo tramite il relativo handle della piattaforma senza condividere account, chiavi, impostazioni o chat. Lo sponsor deve disporre di crediti o di almeno una chiave di un provider. I nuovi destinatari accettano avviando l’Agente.",
+        "guide": "Uno sponsor può finanziare un altro profilo tramite il relativo handle della piattaforma senza condividere account, chiavi, impostazioni o chat. Lo sponsor deve disporre di crediti o di almeno una chiave di un provider. I nuovi destinatari accettano avviando l’agente.",
         "note": "Non sono ammesse l’autosponsorizzazione e le catene di sponsorizzazione; inoltre, non sono idonei i destinatari che possiedono chiavi fornitore o hanno già uno sponsor. Una sponsorizzazione in sospeso scade dopo 30 giorni e può essere revocata."
       },
       "profiles": {
         "title": "Collega Telegram e WhatsApp",
-        "summary": "Unisci due profili multipiattaforma in un’unica identità dell’Agente.",
+        "summary": "Unisci due profili multipiattaforma in un’unica identità dell’agente.",
         "example": "Usa un solo account e saldo su Telegram e WhatsApp.",
         "guide": "Apri La mia chiave in un profilo, quindi inserisci la chiave dal profilo dell’altra piattaforma. I profili Telegram e WhatsApp possono essere uniti tra piattaforme; crediti, messaggi, avvisi e rapporti di sponsorizzazione vengono combinati.",
         "note": "L’unione ha conseguenze importanti: in caso di impostazioni in conflitto prevale il profilo meno recente, l’altro account viene rimosso e la chiave di connessione viene cambiata. Controlla entrambi i profili prima di continuare."
